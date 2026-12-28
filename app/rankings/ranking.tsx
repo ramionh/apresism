@@ -153,17 +153,39 @@ function Comparison({data,community,inspect,explain}:{explain:(slug:string,index
   if(x===null||y===null)return x===y?names:x===null?1:-1
   return (x-y)*direction||names
  })
+ // Compare the displayed values within this view. Never treat an absent vote as zero.
+ const reference=entries.find(entry=>entry.slug==='us-capitalism')?.cells
+ const higher={backgroundColor:'#cdeed9',color:'#06532f'}
+ const lower={backgroundColor:'#fbd5d2',color:'#86221e'}
+ const equal={backgroundColor:'#efeee8',color:'#393934'}
  return <section id="compare">
   <div className="row"><h2>Compare {entries.length} models after AI displacement</h2>
   <a className="line" href="#scorecard">{community?"Rate a model ↓":"View a scorecard ↓"}</a></div>
   <p>{community?(!data?'Loading ratings…':'Only ratings submitted for this scenario count. A dash means nobody has rated that criterion yet.'):'Illustrative AI judgments about post-scarcity outcomes, separate from community votes.'} Scores run from 0 to 100. Overall is the equally weighted mean of available metrics.</p>
   <details><summary>How the {metrics.length} metrics work</summary><p>Ratings of 1 through 5 correspond to 0, 25, 50, 75 and 100 points. Use 1 if a model fails the test after wage loss, 3 if it works only under additional conditions and 5 if it holds up broadly. For cross-border flows, score openness directly. Earlier general votes are stored separately.</p>{metrics.map(([label,q])=><p key={label}><b>{label}</b> · {q}</p>)}</details>
   <p>US capitalism stays pinned for comparison. Sort the other models by any heading. Select it again to reverse. Select a score to see why it earned that rating, or a model to open its scorecard.</p>
+  <p style={{display:'flex',alignItems:'center',flexWrap:'wrap',gap:8,fontSize:14}}>
+   <strong>Compared with US capitalism</strong>
+   {[{style:higher,label:'↑ Higher'},{style:lower,label:'↓ Lower'},{style:equal,label:'= Same'}].map(({style,label})=><span key={label} style={{...style,padding:'4px 10px',borderRadius:4}}>{label}</span>)}
+   {community&&<span>Unshaded when either score is missing.</span>}
+  </p>
   <div className="sheet" role="region" aria-label="Scrollable model comparison" tabIndex={0}>
    <table aria-label={community?'Community ratings':'Illustrative AI scores'}><thead ref={header}><tr>{headings.map((h,i)=><th key={h} scope="col" aria-sort={column===i?(ascending?'ascending':'descending'):undefined}>
     <button title={metrics[i-2]?.[1]} onClick={()=>{setAscending(column===i?!ascending:i===0);setColumn(i)}}>{h} <span aria-hidden="true">{column===i?(ascending?'↑':'↓'):'↕'}</span></button>
    </th>)}</tr></thead>
-   <tbody>{entries.map(({slug,name,cells})=><tr key={slug} style={benchmark(slug)?{...benchmark(slug),position:'sticky',top:offset,zIndex:2}:undefined}><th scope="row" style={benchmark(slug)}><button onClick={()=>inspect(slug,community)}>{name}</button></th>{cells.map((v,i)=><td key={i} style={slug==='us-capitalism'||v===null?undefined:{backgroundColor:'rgba(19, 113, 91,'+(v/460)+')'}}>{v===null?'—':<button className="reason" aria-haspopup="dialog" aria-label={name+' · '+headings[i+1]+' · '+v+' out of 100'} onClick={()=>explain(slug,i-1)}>{v.toFixed(i===0||v%1?1:0)}</button>}</td>)}</tr>)}</tbody></table>
+   <tbody>{entries.map(({slug,name,cells})=><tr key={slug} style={benchmark(slug)?{...benchmark(slug),position:'sticky',top:offset,zIndex:2}:undefined}><th scope="row" style={benchmark(slug)}><button onClick={()=>inspect(slug,community)}>{name}</button></th>{cells.map((v,i)=>{
+    const base=reference?.[i]
+    const comparable=slug!=='us-capitalism'&&base!=null&&v!=null
+    const tone=!comparable?undefined:v>base?higher:v<base?lower:equal
+    const symbol=tone===higher?'↑':tone===lower?'↓':tone===equal?'=':''
+    const comparison=tone===higher?'higher than':tone===lower?'lower than':'equal to'
+    const hint=tone?' · '+comparison+' US capitalism ('+base+')':''
+    return <td key={i} style={tone}>{v===null?'—':
+     <button className="reason" aria-haspopup="dialog" aria-label={name+' · '+headings[i+1]+' · '+v+' out of 100'+hint} onClick={()=>explain(slug,i-1)}>
+      {symbol&&<span aria-hidden="true">{symbol} </span>}{v.toFixed(i===0||v%1?1:0)}
+     </button>}
+    </td>
+   })}</tr>)}</tbody></table>
   </div>
  </section>
 }
