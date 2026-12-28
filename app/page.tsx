@@ -41,8 +41,8 @@ export default function Home(){
  </article><Lab/></div>
  </section>
  <section id="models" className="paper">
- <small><i/> 02 &nbsp; / &nbsp; Model library</small><h2>Twenty-four ways to rethink the economy.</h2>
- <p>Explore public policies, research and imagined economies. Fiction lets us question assumptions. It cannot tell us whether a system works in practice. Each review separates the source from our assessment and proposed experiment.</p><a className="line" href="/rankings">Compare models and vote →</a><p className="jumps"><a href="#star-trek">Explore fiction ↓</a> &nbsp; <a href="#job-guarantee">New policies and research ↓</a></p>
+ <small><i/> 02 &nbsp; / &nbsp; Model library</small><h2>Twenty-five ways to rethink the economy.</h2>
+ <p>Explore public policies, research and imagined economies. Fiction lets us question assumptions. It cannot tell us whether a system works in practice. Each review separates the source from our assessment and proposed experiment.</p><a className="line" href="/rankings">Compare models and vote →</a><p className="jumps"><a href="#half-tax">The Half Tax ↓</a> &nbsp; <a href="#star-trek">Explore fiction ↓</a> &nbsp; <a href="#job-guarantee">New policies and research ↓</a></p>
  {topics.map(({name,question,parts,author,refs,slug},i)=><details key={name} id={slug}><summary><small>{String(i+1).padStart(2,'0')}</small><span>{name}{author&&<small className="by">{author}</small>}</span></summary><div className="inside"><h3>{question}</h3>{parts.map((part,j)=><p key={j}><b>{[author?'Source summary':'Mechanism','Potential benefit','Failure mode','Proposed test'][j]}</b>{part}</p>)}</div>
  <div className="refs"><small>References</small>{refs.map(([title,url,note])=><p key={url}><a href={url} target="_blank" rel="noopener noreferrer">{title} ↗</a>{note}</p>)}<a className="line" href={"/forum/"+slug}>Discuss this model →</a></div></details>)}
  </section>
