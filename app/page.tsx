@@ -1,6 +1,6 @@
 import {Reveal} from './reveal'
 import {Lab} from './lab'
-import {topics,discord} from './library'
+import {topics,discord,comparisons} from './library'
 import {Proposal} from './proposal'
 const mission='If machines can do the work, who gets to live well? We believe everyone deserves a voice in deciding who owns the technology and how we share what it produces.'
 function Brand(){return <a className="brand" href="#top"><img src="/icon.svg" width="35" height="35" alt=""/>Apresism</a>}
@@ -41,8 +41,12 @@ export default function Home(){
  </article><Lab/></div>
  </section>
  <section id="models" className="paper">
- <small><i/> 02 &nbsp; / &nbsp; Model library</small><h2>Twenty-five ways to rethink the economy.</h2>
+ <small><i/> 02 &nbsp; / &nbsp; Model library</small><h2>{topics.length} ways to rethink the economy.</h2>
  <p>Explore public policies, research and imagined economies. Fiction lets us question assumptions. It cannot tell us whether a system works in practice. Each review separates the source from our assessment and proposed experiment.</p><a className="line" href="/rankings">Compare models and vote →</a><p className="jumps"><a href="#half-tax">The Half Tax ↓</a> &nbsp; <a href="#star-trek">Explore fiction ↓</a> &nbsp; <a href="#job-guarantee">New policies and research ↓</a></p>
+ {/* Keep every case accessible directly from the library index. */}
+ <h3 id="systems">Economic systems and case studies</h3>
+ <p>Use these comparisons to test a proposal against an existing economy or a political theory. Each case highlights one institutional choice.</p>
+ <p className="jumps" style={{display:'flex',flexWrap:'wrap',gap:'0.6rem 1.2rem'}}>{comparisons.map(c=><a key={c.slug} href={'#'+c.slug}>{c.name} ↓</a>)}</p>
  {topics.map(({name,question,parts,author,refs,slug},i)=><details key={name} id={slug}><summary><small>{String(i+1).padStart(2,'0')}</small><span>{name}{author&&<small className="by">{author}</small>}</span></summary><div className="inside"><h3>{question}</h3>{parts.map((part,j)=><p key={j}><b>{[author?'Source summary':'Mechanism','Potential benefit','Failure mode','Proposed test'][j]}</b>{part}</p>)}</div>
  <div className="refs"><small>References</small>{refs.map(([title,url,note])=><p key={url}><a href={url} target="_blank" rel="noopener noreferrer">{title} ↗</a>{note}</p>)}<a className="line" href={"/forum/"+slug}>Discuss this model →</a></div></details>)}
  </section>

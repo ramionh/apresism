@@ -6,7 +6,9 @@ export const metrics=[
  ['Resilience','Can access survive recessions, shortages and job displacement?'],
  ['Democratic voice','Can affected people change decisions or challenge abuses?'],
  ['Sustainability','Can it meet needs within ecological limits?'],
- ['Scalability','Can it work beyond a pilot, across regions and populations?']
+ ['Scalability','Can it work beyond a pilot, across regions and populations?'],
+ ['Free flow of goods','How easily can goods cross borders? Consider tariffs, quotas, bans and customs delays.'],
+ ['Free flow of capital','Can people and firms invest across borders, convert currency and bring earnings home?']
 ]
 // Illustrative judgments only. Never insert these values into the voting ledger.
 export const examples:Record<string,[number[],string]>={
@@ -45,14 +47,35 @@ export function summarize(ballots:Ballot[]){
  const favorites=ballots.filter(b=>b.favorite).length
  return {favorites,rows:topics.map(({slug})=>{
   const cards=ballots.flatMap(b=>b.ratings[slug]?[b.ratings[slug]]:[])
-  const scores=metrics.map((_,i)=>cards.length?points(mean(cards.map(c=>c[i]))):0)
+  // Older ballots contribute only to the criteria their owners actually scored.
+  const columns=metrics.map((_,i)=>cards.flatMap(c=>c[i]?[c[i]]:[]))
+  const counts=columns.map(c=>c.length)
+  const scores=columns.map(c=>c.length?points(mean(c)):0)
   const matches=ballots.flatMap(b=>Object.entries(b.pairs).filter(([k])=>k.split(':').includes(slug)).map(([,v])=>v))
   const wins=matches.filter(v=>v===slug).length,ties=matches.filter(v=>v==='tie').length
   const votes=ballots.filter(b=>b.favorite===slug).length
   return {slug,votes,share:favorites?votes*100/favorites:0,wins,ties,games:matches.length,
-   winRate:matches.length?(wins+ties/2)*100/matches.length:0,cards:cards.length,scores,total:mean(scores)}
+   winRate:matches.length?(wins+ties/2)*100/matches.length:0,cards:cards.length,counts,scores,total:cards.length?mean(scores.filter((_,i)=>counts[i])):0}
  })}
 }
 
 // Illustrative rating only. Community votes are stored separately.
 examples['half-tax']=[[2,3,2,2,2,4],'An equal dividend could reach citizens nationwide. Replacing pensions and relying on volatile profits make the transition risky.']
+
+// Use a neutral midpoint where a proposal leaves cross-border rules unspecified.
+for(const [slug,[ratings]] of Object.entries(examples)){
+ const flows:Record<string,number[]>={'atlas-shrugged':[5,5],anarres:[2,1],parecon:[3,1],'another-now':[3,2],'looking-backward':[2,1],'news-from-nowhere':[3,1],'star-trek':[4,1]}
+ ratings.push(...(flows[slug]??[3,3]))
+}
+// Order follows the eight criteria above. These are value judgments, never ballots.
+examples['us-capitalism']=[[5,2,3,3,2,5,3,4],"Deep investment markets can fund automation quickly. Workers without assets may capture little of the return."]
+examples['democratic-socialism']=[[3,4,4,5,3,4,4,2],"This version allows trade while reserving control of major firms for workers and the public."]
+examples['communism']=[[1,5,2,3,3,3,3,1],"Common ownership rules out private equity transfers. Meeting every need depends on ample supply."]
+examples['china']=[[5,3,4,2,3,5,4,2],"Export manufacturing operates at scale. Moving financial assets abroad faces tighter controls than selling goods."]
+examples['nordic-welfare']=[[5,5,4,4,4,4,4,4],"Bargaining and social insurance can cushion job loss in economies exposed to trade."]
+examples['laos']=[[4,2,2,2,2,3,3,2],"Regional trade creates opportunities, but foreign exchange constraints can interrupt payments."]
+examples['vietnam']=[[4,3,3,2,3,4,4,3],"Export networks support scale. Foreign factories can remain disconnected from local suppliers."]
+examples['cuba']=[[3,3,2,2,3,2,2,1],"Domestic controls and external sanctions jointly constrain trade and investment."]
+examples['switzerland']=[[5,4,4,5,4,4,4,5],"Global finance and local voting coexist with substantial protection for agriculture."]
+examples['singapore']=[[5,3,4,3,3,3,5,5],"Trade and investment are central. A compact port city is hard to replicate across a large rural economy."]
+examples['hong-kong']=[[5,2,3,2,2,3,5,5],"Free-port and capital mobility rules support exchange. External shocks can pass quickly to households."]
