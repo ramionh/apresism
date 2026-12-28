@@ -297,3 +297,19 @@ export function category(topic:typeof topics[number]){
  if(!topic.author||['job-guarantee','community-wealth','wellbeing-budget'].includes(topic.slug))return 'Policies and practice'
  return 'Books and research'
 }
+
+// Keep the private working paper separate from public background on VAT.
+topics.push({
+ slug:'half-tax', name:'The Half Tax', author:'',
+ question:'Could a dividend replace retirement checks and share the gains from automation?',
+ parts:[
+  'The Half Tax Economic Evaluation (private working paper, §2) proposes ending US federal, state and local taxes on labor income, including payroll taxes on workers and employers. It would tax corporate profits after deducting wages, realized personal capital gains and domestic consumption at 50% each. The consumption tax uses invoice credits. A $100 purchase before VAT would cost $150. Citizens would split half of all receipts equally. The federal government would receive 25%, states 18% and municipalities 7%. The dividend would replace Social Security retirement benefits and federal civilian and military pensions.',
+  'Hiring could become cheaper. If a business automates instead and earns higher taxable profits, citizens would share in those gains even without a paycheck.',
+  'A retiree could lose more in benefits than the dividend pays, especially if sellers pass the tax on to shoppers. Owners could recast profits as wages or delay selling assets. The evaluation flags a federal funding gap even before adding protections for retirees (§§11–12, 19–20).',
+  'Compare household purchasing power by age and income under current policy, the proposal and a version that honors accrued pensions. Vary how much VAT reaches prices and how long investors delay sales. Report the share of households losing income and the budget gap at each level of government.'
+ ],
+ refs:[
+  ['Tax Policy Center · How would a VAT be collected?', 'https://taxpolicycenter.org/briefing-book/how-would-vat-be-collected', 'Explains how businesses offset tax paid on inputs against tax collected on sales.'],
+  ['Tax Policy Center · Who would bear the burden of a VAT?', 'https://taxpolicycenter.org/briefing-book/who-would-bear-burden-vat', 'Examines how the burden varies across households. Neither article evaluates the Half Tax package.']
+ ]
+})
