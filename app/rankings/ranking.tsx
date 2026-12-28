@@ -4,6 +4,10 @@ import {board,login,vote} from './actions'
 import {topics} from '../library'
 import {reasons,examples,metrics,pairKey,points,mean} from './score'
 
+// Keep the US comparison visible across sorts and all ranking modes.
+const benchmark=(slug:string)=>slug==='us-capitalism'?{
+ backgroundColor:'#ffdfbd',boxShadow:'inset 4px 0 #bd3917, inset 0 1px #bd3917, inset 0 -1px #bd3917',fontWeight:700
+}:undefined
 const views=['Favorites','Head-to-head','Ratings','Illustrative scores']
 const descriptions=[
  'Which model would best protect access to essentials after widespread AI job losses? Choose one favorite. The percentage is its share of all current favorite votes.',
@@ -97,7 +101,7 @@ export default function Ranking(){
  {view>=2&&<label>Rank by<select value={metric} onChange={e=>setMetric(Number(e.target.value))}><option value="-1">Overall score</option>{metrics.map(([m],i)=><option key={m} value={i}>{m}</option>)}</select></label>}
  <p>{view===3?'AI illustration only. Select a name to inspect its scorecard.':!data?'Loading results…':!rows.some(r=>r.active)?'No votes in this category yet. Unranked models appear alphabetically.':'Small samples can change quickly. Models without votes in this category are unranked.'}</p>
  <table><thead><tr><th>Rank</th><th>Model</th><th>{view<2?'Share / %':'Score / 100'}</th>{view!==3&&<th>{['Votes','Matches','Ratings'][view]}</th>}</tr></thead>
- <tbody>{rows.map(r=><tr key={r.slug}><td>{r.active?rows.findIndex(o=>o.score===r.score)+1:'—'}</td><td><button disabled={busy} onClick={()=>{select(r.slug);panel.current?.scrollIntoView()}}>{r.name}</button></td><td>{!r.active?'—':<button className="reason" aria-haspopup="dialog" onClick={()=>explain(r.slug,metric)}>{r.score.toFixed(1)}</button>}</td>{view!==3&&<td>{r.count}</td>}</tr>)}</tbody></table>
+ <tbody>{rows.map(r=><tr key={r.slug} style={benchmark(r.slug)}><td>{r.active?rows.findIndex(o=>o.score===r.score)+1:'—'}</td><td><button disabled={busy} onClick={()=>{select(r.slug);panel.current?.scrollIntoView()}}>{r.name}</button></td><td>{!r.active?'—':<button className="reason" aria-haspopup="dialog" onClick={()=>explain(r.slug,metric)}>{r.score.toFixed(1)}</button>}</td>{view!==3&&<td>{r.count}</td>}</tr>)}</tbody></table>
  {detail&&<ScoreDetail {...detail} view={view} data={data} show={explain} dismiss={()=>setDetail(null)}/>}
  <dialog ref={dialog} aria-labelledby="access" onCancel={e=>{if(busy)e.preventDefault()}}>
  <button className="close" aria-label="Close" disabled={busy} onClick={()=>dialog.current?.close()}>×</button>
@@ -144,7 +148,7 @@ function Comparison({data,community,inspect,explain}:{explain:(slug:string,index
    <table aria-label={community?'Community ratings':'Illustrative AI scores'}><thead><tr>{headings.map((h,i)=><th key={h} scope="col" aria-sort={column===i?(ascending?'ascending':'descending'):undefined}>
     <button title={metrics[i-2]?.[1]} onClick={()=>{setAscending(column===i?!ascending:i===0);setColumn(i)}}>{h} <span aria-hidden="true">{column===i?(ascending?'↑':'↓'):'↕'}</span></button>
    </th>)}</tr></thead>
-   <tbody>{entries.map(({slug,name,cells})=><tr key={slug}><th scope="row"><button onClick={()=>inspect(slug,community)}>{name}</button></th>{cells.map((v,i)=><td key={i} style={v===null?undefined:{backgroundColor:'rgba(19, 113, 91,'+(v/460)+')'}}>{v===null?'—':<button className="reason" aria-haspopup="dialog" aria-label={name+' · '+headings[i+1]+' · '+v+' out of 100'} onClick={()=>explain(slug,i-1)}>{v.toFixed(i===0||v%1?1:0)}</button>}</td>)}</tr>)}</tbody></table>
+   <tbody>{entries.map(({slug,name,cells})=><tr key={slug} style={benchmark(slug)}><th scope="row" style={benchmark(slug)}><button onClick={()=>inspect(slug,community)}>{name}</button></th>{cells.map((v,i)=><td key={i} style={slug==='us-capitalism'||v===null?undefined:{backgroundColor:'rgba(19, 113, 91,'+(v/460)+')'}}>{v===null?'—':<button className="reason" aria-haspopup="dialog" aria-label={name+' · '+headings[i+1]+' · '+v+' out of 100'} onClick={()=>explain(slug,i-1)}>{v.toFixed(i===0||v%1?1:0)}</button>}</td>)}</tr>)}</tbody></table>
   </div>
  </section>
 }
