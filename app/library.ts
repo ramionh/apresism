@@ -293,6 +293,7 @@ topics.push(...[
   }
 ])
 export function category(topic:typeof topics[number]){
+ if(comparisons.some(c=>c.slug===topic.slug))return 'Economic systems and case studies'
  if(topic.author.startsWith('Fiction')||topic.slug==='another-now')return 'Fictional economies'
  if(!topic.author||['job-guarantee','community-wealth','wellbeing-budget'].includes(topic.slug))return 'Policies and practice'
  return 'Books and research'
@@ -313,3 +314,222 @@ topics.push({
   ['Tax Policy Center · Who would bear the burden of a VAT?', 'https://taxpolicycenter.org/briefing-book/who-would-bear-burden-vat', 'Examines how the burden varies across households. Neither article evaluates the Half Tax package.']
  ]
 })
+
+// Explicit slugs keep links and saved votes stable when the index grows.
+export const comparisons=[
+  {
+    "slug": "us-capitalism",
+    "name": "US capitalism",
+    "author": "US mixed economy",
+    "question": "Who shares the gains when a privately owned firm automates?",
+    "parts": [
+      "In the United States, private owners direct much investment. Governments set market rules, buy goods and provide services and income support. This mixed economy gives us a baseline for comparing reforms.",
+      "Competing firms can try different uses of AI without waiting for a national plan.",
+      "Workers can lose wages before cheaper goods or new jobs make up the difference.",
+      "Compare prices, payroll and profits at similar factories before and after one automates. Follow displaced workers for two years."
+    ],
+    "refs": [
+      [
+        "USIA · Outline of the U.S. Economy",
+        "https://usinfo.org/usia/usinfo.state.gov/products/pubs/oecon/chap2.htm",
+        "Describes the public and private roles in the American mixed economy."
+      ]
+    ]
+  },
+  {
+    "slug": "democratic-socialism",
+    "name": "Democratic socialism",
+    "author": "Political theory",
+    "question": "Should employees vote on what a company does with the hours AI saves?",
+    "parts": [
+      "Democratic socialists seek social control of productive assets through democratic institutions. In the version examined here, worker-owned firms compete in markets and public funds finance major investments.",
+      "Workers could choose shorter hours or shared dividends when productivity rises.",
+      "Current members may vote to keep gains for themselves and exclude new workers.",
+      "Compare admission rates, pay and hours at worker-owned and investor-owned firms adopting similar tools."
+    ],
+    "refs": [
+      [
+        "Stanford Encyclopedia of Philosophy · Socialism",
+        "https://plato.stanford.edu/entries/socialism/",
+        "Distinguishes social ownership from state control and compares market and planning proposals."
+      ]
+    ]
+  },
+  {
+    "slug": "communism",
+    "name": "Communism",
+    "author": "Marxian theory",
+    "question": "How should a community allocate the last available treatment slot?",
+    "parts": [
+      "Marx imagines a higher phase of communism in which people contribute according to ability and receive according to need. This ideal assumes shared productive resources and abundant output. It is distinct from the governments studied below.",
+      "Access to essentials could continue when paid employment disappears.",
+      "Scarcity still forces decisions about priority. Whoever defines need could wield considerable power.",
+      "Compare a transparent needs assessment with a queue for scarce appointments. Track delays, appeals and unmet needs."
+    ],
+    "refs": [
+      [
+        "Karl Marx · Critique of the Gotha Programme, Part I",
+        "https://www.marxists.org/archive/marx/works/1875/gotha/ch01.htm",
+        "Distinguishes an early distribution rule tied to work from a later one based on need."
+      ]
+    ]
+  },
+  {
+    "slug": "china",
+    "name": "China’s socialist market economy",
+    "author": "National economy",
+    "question": "Who can challenge a public investment that keeps losing money?",
+    "parts": [
+      "China’s constitution combines a leading state sector with collective ownership and private enterprise in a socialist market economy. Market prices and public investment priorities can both influence where new factories open.",
+      "Public coordination can connect factories with new power and transport networks.",
+      "Political support can keep an underused facility open and crowd out smaller competitors.",
+      "Compare utilization, public credit costs and local wages across industrial parks with different ownership structures."
+    ],
+    "refs": [
+      [
+        "Constitution of China · Articles 6, 7, 11 and 15",
+        "https://english.www.gov.cn/archive/lawsregulations/202006/04/content_WS5ed8856ec6d0b3f0e9499913.html",
+        "Sets out the formal roles of public ownership, private firms and markets."
+      ]
+    ]
+  },
+  {
+    "slug": "nordic-welfare",
+    "name": "Nordic welfare model",
+    "author": "Regional comparison",
+    "question": "Can workers welcome automation if changing jobs is less costly?",
+    "parts": [
+      "Nordic countries combine market competition and extensive public services with collective bargaining. Unions and employers negotiate wages across much of the economy. Coverage and benefits vary by country.",
+      "Income protection can give displaced workers time to find a good match.",
+      "If fewer people earn wages, payroll and income taxes may struggle to sustain benefits.",
+      "Compare income recovery after layoffs across countries, controlling for industry, training access and benefit duration."
+    ],
+    "refs": [
+      [
+        "Nordic Economic Policy Review · Wage formation and the Nordic model",
+        "https://pub.norden.org/nord2025-001/introduction.html",
+        "Explains wage bargaining in small economies exposed to international competition."
+      ]
+    ]
+  },
+  {
+    "slug": "laos",
+    "name": "Laos",
+    "author": "National economy",
+    "question": "When electricity exports rise, how much income stays in Laos?",
+    "parts": [
+      "Laos relies in part on cross-border power sales and transport links. Looking at export receipts alone misses the foreign currency needed for debt service and imports.",
+      "Regional buyers can help finance infrastructure beyond the reach of domestic demand.",
+      "Currency depreciation can raise debt costs and make imported equipment unaffordable.",
+      "Deduct debt service and imported inputs from export receipts. Compare the remainder with local electricity access and household bills."
+    ],
+    "refs": [
+      [
+        "World Bank · Lao Economic Monitor, May 2025",
+        "https://www.worldbank.org/en/country/lao/publication/lao-economic-monitor-may-2025-weathering-risks-key-findings",
+        "Examines growth, debt and exchange rate pressures."
+      ]
+    ]
+  },
+  {
+    "slug": "vietnam",
+    "name": "Vietnam",
+    "author": "National economy",
+    "question": "Can local suppliers move from assembly into design as factories automate?",
+    "parts": [
+      "Vietnam’s socialist-oriented market economy connects state enterprises and private suppliers to export manufacturing led by foreign investors. A product assembled locally may still depend on imported components.",
+      "Supplier partnerships can bring technical skills and access to overseas buyers.",
+      "Automated assembly could reduce jobs while design income stays abroad.",
+      "Track domestic value added, engineering jobs and wages at suppliers before and after joining an export network."
+    ],
+    "refs": [
+      [
+        "World Bank · Viet Nam 2045, Trading Up in a Changing World",
+        "https://www.worldbank.org/en/country/vietnam/publication/viet-nam-2045-trading-up-in-a-changing-world",
+        "Studies how Vietnamese firms can capture more value from global supply chains."
+      ]
+    ]
+  },
+  {
+    "slug": "cuba",
+    "name": "Cuba",
+    "author": "National economy",
+    "question": "Can small firms ease shortages without making access depend on foreign currency?",
+    "parts": [
+      "Cuba combines state planning and public provision with a limited private business sector. Domestic rules, currency shortages and external sanctions all shape what firms can import and sell.",
+      "Local businesses could respond to shortages faster than a centralized purchasing agency.",
+      "Households with access to foreign currency may have better choices than those living on local wages.",
+      "Compare stockouts and the hours of work needed to buy a food basket across provinces. Record changes in sanctions and import rules separately."
+    ],
+    "refs": [
+      [
+        "Bertelsmann Stiftung · Cuba country report",
+        "https://bti-project.org/en/reports/country-report/CUB",
+        "Reviews the state sector, private enterprise and constraints on trade."
+      ]
+    ]
+  },
+  {
+    "slug": "switzerland",
+    "name": "Switzerland",
+    "author": "National economy",
+    "question": "Which goods should an open economy protect from import competition?",
+    "parts": [
+      "Switzerland combines international commerce with selective agricultural protection. Border measures for farm products illustrate why openness varies by sector within one economy.",
+      "Protecting farm income could preserve local production capacity during supply shocks.",
+      "Higher prices can weigh most heavily on households with small food budgets.",
+      "Compare tariff protection with direct farm payments at equal public and consumer cost. Track farm survival, food prices and emissions."
+    ],
+    "refs": [
+      [
+        "OECD · Agricultural Policy Monitoring and Evaluation, Switzerland",
+        "https://www.oecd.org/en/publications/agricultural-policy-monitoring-and-evaluation-2026_2c7f3be1-en/full-report/switzerland_d81998ba.html",
+        "Describes border protection and direct support for farmers."
+      ]
+    ]
+  },
+  {
+    "slug": "singapore",
+    "name": "Singapore",
+    "author": "City-state",
+    "question": "Can a global investment hub keep housing within reach of displaced workers?",
+    "parts": [
+      "Singapore courts international investment while its Housing and Development Board plans towns and supplies public housing. These institutions put market competition and public provision side by side.",
+      "Housing policy can give workers stability as industries change.",
+      "A household can still struggle to meet payments after losing a wage. Eligibility rules also shape access.",
+      "Track housing costs relative to income after layoffs, separating owners, renters and households outside public schemes."
+    ],
+    "refs": [
+      [
+        "Housing and Development Board · About us",
+        "https://www.hdb.gov.sg/about-us",
+        "Outlines the public housing agency’s role in planning and development."
+      ],
+      [
+        "Singapore Public Sector Outcomes Review",
+        "https://www.spor.gov.sg/business-environment-and-economic-performance/",
+        "Describes investment and business development policy."
+      ]
+    ]
+  },
+  {
+    "slug": "hong-kong",
+    "name": "Hong Kong",
+    "author": "Special administrative region of China",
+    "question": "Who bears the risk when money can leave as quickly as it arrives?",
+    "parts": [
+      "Hong Kong is a special administrative region of China. Its Basic Law provides for a free port, currency convertibility and free movement of capital. These rules make it a useful comparison with mainland China.",
+      "Firms can arrange cross-border purchases and move investment proceeds with few currency barriers.",
+      "A sudden change in global financing conditions can squeeze local borrowers.",
+      "During an external rate shock, compare borrowing costs, business closures and rent burdens with other trading hubs."
+    ],
+    "refs": [
+      [
+        "Hong Kong Basic Law · Articles 112, 114 and 115",
+        "https://www.basiclaw.gov.hk/en/basiclaw/chapter5.html",
+        "Specifies rules for capital flows, customs tariffs and free trade."
+      ]
+    ]
+  }
+]
+topics.push(...comparisons)
