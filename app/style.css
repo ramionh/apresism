@@ -203,3 +203,24 @@ dialog button:disabled{opacity:.6;cursor:wait}
  .ranking .views button{font-size:14px;padding:10px}
  .ranking .scale{gap:4px}
 }
+
+/* Keep row names and metric headings visible while scrolling in either direction. */
+.board.ranking{width:min(94%,1580px)}
+#compare{margin:32px 0 46px}
+#compare summary{font:600 16px Arial;letter-spacing:normal;padding:12px 0}
+#compare details p{margin:8px 0;font-size:15px}
+#compare .sheet{overflow:auto;max-height:68vh;border:1px solid #b2ad9e;background:#faf9f3;isolation:isolate}
+#compare table{border-collapse:separate;border-spacing:0;font:14px/1.25 Arial;font-variant-numeric:tabular-nums}
+#compare :is(td,th){width:auto;min-width:88px;text-align:center;padding:10px 6px;border-bottom:1px solid #d8d5c9}
+#compare button{font:inherit;text-decoration:none;color:inherit;text-align:inherit}
+#compare thead th{position:sticky;top:0;z-index:2;background:#22231e;color:white;font-size:13px}
+#compare thead button{width:100%;min-height:46px;font-weight:600}
+#compare thead th:is(:hover,[aria-sort]){background:#a93415}
+#compare tr th:first-child{position:sticky;left:0;min-width:clamp(132px,17vw,245px);text-align:left;padding-left:12px;box-shadow:1px 0 #c7c4b8}
+#compare thead th:first-child{z-index:3}
+#compare tbody th{background:#faf9f3;z-index:1;font-weight:600}
+#compare tbody button:hover{text-decoration:underline}
+#compare tbody td:nth-child(2){font-weight:700;color:#123c33}
+#compare tbody tr:hover :is(th,td){box-shadow:inset 0 0 0 50px #db70321c}
+#compare .sheet :focus-visible{outline:2px solid #df622c;outline-offset:-2px}
+@media(max-width:650px){#compare tr th:first-child{max-width:135px;overflow-wrap:anywhere}#compare table{font-size:13px}}

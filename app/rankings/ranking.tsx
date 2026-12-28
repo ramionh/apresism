@@ -8,15 +8,15 @@ const views=['Favorites','Head-to-head','Ratings','Illustrative scores']
 const descriptions=[
  'Your account gets one favorite. The percentage is its share of all current favorite votes.',
  'Pick the better of two models or call a tie. Each pair counts once per account. A win earns one point and a tie earns half. The score is points divided by matches, as a percentage.',
- 'Rate every criterion from 1 (very weak) to 5 (excellent). Each step adds 25 points, from 0 to 100. Overall scores average available criteria equally. Older ballots count only for the six original criteria. A dash means no ratings yet. Re-rating replaces your scorecard.',
- 'These are illustrative judgments by AI, separate from all community votes. Each criterion runs from 1 to 5 and each step adds 25 points from 0 to 100. All eight criteria have equal weight. For openness, 1 means tightly restricted, 3 means mixed or unspecified and 5 means broadly open. Select a model below to see the reasoning.'
+ 'Rate every criterion from 1 (very weak) to 5 (excellent). Each step adds 25 points, from 0 to 100. Overall scores average available criteria equally. Older ballots count only for the criteria answered. A dash means no ratings yet. Re-rating replaces your scorecard.',
+ 'These are illustrative judgments by AI, separate from all community votes. Each criterion runs from 1 to 5 and each step adds 25 points from 0 to 100. All eleven criteria have equal weight. For openness, 1 means tightly restricted, 3 means mixed or unspecified and 5 means broadly open. Select a model below to see the reasoning.'
 ]
 type State=Awaited<ReturnType<typeof board>>
 const find=(slug:string)=>topics.find(t=>t.slug===slug)!
 // Leave new criteria unanswered when loading an earlier scorecard.
 const empty=(saved?:number[])=>metrics.map((_,i)=>saved?.[i]??0)
 export default function Ranking(){
- const [data,setData]=useState<State|null>(null),[view,setView]=useState(0),[metric,setMetric]=useState(-1)
+ const [data,setData]=useState<State|null>(null),[view,setView]=useState(3),[metric,setMetric]=useState(-1)
  const [a,setA]=useState(topics[6].slug),[b,setB]=useState(topics[0].slug),[values,setValues]=useState(()=>empty())
  const [note,setNote]=useState(''),[busy,setBusy]=useState(false),[create,setCreate]=useState(false),[error,setError]=useState('')
  const dialog=useRef<HTMLDialogElement>(null),panel=useRef<HTMLElement>(null)
@@ -75,7 +75,8 @@ export default function Ranking(){
  return <>
  <div className="row account">{data?.name?<><b>Signed in as {data.name}</b><button disabled={busy} onClick={()=>{const f=new FormData();f.set('mode','logout');authenticate(f)}}>Sign out</button></>:<><button onClick={()=>signIn()}>Sign in</button><button onClick={()=>signIn(true)}>Create account</button></>}</div>
  <div className="views">{views.map((v,i)=><button key={v} disabled={busy} aria-pressed={view===i} onClick={()=>{setView(i);setNote('');setMetric(-1)}}>{v}</button>)}</div>
- <section ref={panel} className="ballot"><small>{view===3?'Illustration only · No votes':views[view]}</small><p>{descriptions[view]}</p>
+ {view>=2&&<Comparison data={data} community={view===2} inspect={(slug,community)=>{select(slug);setView(community?2:3);setMetric(-1);requestAnimationFrame(()=>panel.current?.scrollIntoView())}}/>}
+ <section id="scorecard" ref={panel} className="ballot"><small>{view===3?'Illustration only · No votes':views[view]}</small><p>{descriptions[view]}</p>
  <div className={view===1?'duel':''}><div><label>{view===1?'Model A':'Model'}<select value={a} disabled={busy} onChange={e=>select(e.target.value)}>{options()}</select></label>
  {view!==2&&summary(a)}
  {view===1&&<button className="solid" disabled={busy} onClick={()=>cast(a)}>Choose A</button>}</div>
@@ -85,8 +86,9 @@ export default function Ranking(){
  {view===1&&<><div className="row"><button disabled={busy} onClick={()=>cast('tie')}>Vote tie</button><button disabled={busy} onClick={nextPair}>Next pair →</button></div>{choice&&<p>Your vote · {choice==='tie'?'Tie':find(choice).name}</p>}</>}
  {view>=2&&metrics.map(([key,question],i)=><fieldset key={key}><legend>{key}</legend><div className="row"><span>{question}</span>
  {view===3?<b>{examples[a][0][i]} / 5</b>:<div className="scale">{[1,2,3,4,5].map(n=><button key={n} disabled={busy} aria-label={key+' '+n} aria-pressed={values[i]===n} onClick={()=>setValues(values.map((v,j)=>i===j?n:v))}>{n}</button>)}</div>}</div></fieldset>)}
- {view===2&&<button disabled={busy||values.includes(0)} className="solid" onClick={()=>cast()}>{values.includes(0)?'Rate all eight criteria':'Submit score · '+points(mean(values)).toFixed(1)+' / 100'}</button>}
+ {view===2&&<button disabled={busy||values.includes(0)} className="solid" onClick={()=>cast()}>{values.includes(0)?'Rate all eleven criteria':'Submit score · '+points(mean(values)).toFixed(1)+' / 100'}</button>}
  {view===3&&<p><b>{points(mean(examples[a][0])).toFixed(1)} / 100</b> · {examples[a][1]}</p>}
+ {view>=2&&<p><a className="line" href="#compare">Back to comparison ↑</a></p>}
  <div role="status">{busy?'Saving…':note}</div></section>
  <div className="row resultsTitle"><h2>{view===3?'Illustrative ranking':'Community ranking'}</h2><button disabled={busy} onClick={()=>{setNote('');refresh()}}>Refresh ↻</button></div>
  {view>=2&&<label>Rank by<select value={metric} onChange={e=>setMetric(Number(e.target.value))}><option value="-1">Overall score</option>{metrics.map(([m],i)=><option key={m} value={i}>{m}</option>)}</select></label>}
@@ -106,4 +108,39 @@ export default function Ranking(){
  <button className="solid" disabled={busy}>{create?'Create account':'Sign in'}</button></form>
  <button disabled={busy} onClick={()=>{setCreate(!create);setError('')}}>{create?'Already registered? Sign in':'Create account'}</button></dialog>
  </>
+}
+
+// Compare like sources only. Unrated community cells must never appear as zeroes.
+function Comparison({data,community,inspect}:{data:State|null,community:boolean,inspect:(slug:string,community:boolean)=>void}){
+
+ const [column,setColumn]=useState(1)
+ const [ascending,setAscending]=useState(false)
+ const headings=['Model','Overall',...metrics.map(([label])=>label)]
+ const entries=topics.map(({slug,name})=>{
+  const row=data?.rows.find(r=>r.slug===slug)
+  const sample=examples[slug][0]
+  const values=community?metrics.map((_,i)=>row?.counts[i]?row.scores[i]:null):sample.map(points)
+  const overall=community?(row?.cards?row.total:null):points(mean(sample))
+  return {slug,name,cells:[overall,...values].map(v=>v===null?null:Math.round(v*10)/10)}
+ }).sort((a,b)=>{
+  const direction=ascending?1:-1
+  const names=a.name.localeCompare(b.name,'en')
+  if(!column)return names*direction
+  const x=a.cells[column-1],y=b.cells[column-1]
+  if(x===null||y===null)return x===y?names:x===null?1:-1
+  return (x-y)*direction||names
+ })
+ return <section id="compare">
+  <div className="row"><h2>Compare {entries.length} models</h2>
+  <a className="line" href="#scorecard">{community?"Rate a model ↓":"View a scorecard ↓"}</a></div>
+  <p>{community?(!data?'Loading ratings…':'Only submitted ratings count. A dash means nobody has rated that criterion yet.'):'Illustrative AI judgments, separate from community votes.'} Scores run from 0 to 100. Overall is the equally weighted mean of available metrics.</p>
+  <details><summary>How the {metrics.length} metrics work</summary><p>Ratings of 1 through 5 correspond to 0, 25, 50, 75 and 100 points. Earlier ballots count only where a rating was supplied.</p>{metrics.map(([label,q])=><p key={label}><b>{label}</b> · {q}</p>)}</details>
+  <p>Sort by any heading. Select it again to reverse. Choose a model to open its scorecard.</p>
+  <div className="sheet" role="region" aria-label="Scrollable model comparison" tabIndex={0}>
+   <table aria-label={community?'Community ratings':'Illustrative AI scores'}><thead><tr>{headings.map((h,i)=><th key={h} scope="col" aria-sort={column===i?(ascending?'ascending':'descending'):undefined}>
+    <button title={metrics[i-2]?.[1]} onClick={()=>{setAscending(column===i?!ascending:i===0);setColumn(i)}}>{h} <span aria-hidden="true">{column===i?(ascending?'↑':'↓'):'↕'}</span></button>
+   </th>)}</tr></thead>
+   <tbody>{entries.map(({slug,name,cells})=><tr key={slug}><th scope="row"><button onClick={()=>inspect(slug,community)}>{name}</button></th>{cells.map((v,i)=><td key={i} style={v===null?undefined:{backgroundColor:'rgba(19, 113, 91,'+(v/460)+')'}}>{v===null?'—':v.toFixed(i===0||v%1?1:0)}</td>)}</tr>)}</tbody></table>
+  </div>
+ </section>
 }
