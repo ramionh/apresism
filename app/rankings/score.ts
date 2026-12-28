@@ -1,0 +1,58 @@
+import {topics} from '../library'
+// A higher score always means a more desirable result.
+export const metrics=[
+ ['Viability','Could a government or community fund and implement it within ten years?'],
+ ['Fairness','Do people with the fewest resources share in the gains?'],
+ ['Resilience','Can access survive recessions, shortages and job displacement?'],
+ ['Democratic voice','Can affected people change decisions or challenge abuses?'],
+ ['Sustainability','Can it meet needs within ecological limits?'],
+ ['Scalability','Can it work beyond a pilot, across regions and populations?']
+]
+// Illustrative judgments only. Never insert these values into the voting ledger.
+export const examples:Record<string,[number[],string]>={
+ 'star-trek':[[1,5,3,3,3,3],"Broad access scores well, but near-universal material abundance is a demanding assumption."],
+ 'atlas-shrugged':[[3,2,2,2,2,3],"Markets already operate at scale. The enclave offers little assurance for people who cannot earn."],
+ 'anarres':[[2,4,3,4,4,2],"Shared duties suit a small community. Informal pressure makes consent difficult to protect."],
+ 'looking-backward':[[2,4,2,1,2,4],"A standard entitlement is easy to replicate. Occupational choice and decentralized feedback are weak."],
+ 'news-from-nowhere':[[2,3,2,4,4,2],"Repair and voluntary work fit local projects better than dependable round-the-clock services."],
+ 'whuffie':[[3,1,1,2,2,4],"Digital scores are easy to distribute and hard to challenge when group opinion turns."],
+ 'job-guarantee':[[4,4,5,3,3,4],"The program expands during downturns, but meaningful placements require local capacity."],
+ 'land-value':[[4,4,4,3,3,4],"Existing tax systems offer a path to adoption. Valuation and deferral rules shape fairness."],
+ 'community-wealth':[[4,4,4,4,3,3],"Institutions already buy these services. Replication depends on capable local suppliers."],
+ 'wellbeing-budget':[[5,4,3,3,4,4],"A national implementation exists. The quality of public participation depends on who sets priorities."],
+ 'degrowth':[[2,4,3,3,5,3],"Ecological targets are explicit. Coordinating jobs, tax revenue and social protection is difficult."],
+ 'parecon':[[2,4,3,5,3,2],"Power sharing is built into the design. Extensive coordination is harder across complex supply chains."],
+ 'basic-income':[[3,4,4,2,2,5],'Payment systems can reach millions. Cash alone changes little about control of production or emissions.'],
+ 'basic-services':[[4,5,4,3,3,4],'Public provision protects access to essentials, but service capacity varies locally.'],
+ 'wealth-funds':[[3,4,3,3,3,5],'Dividends scale well. Initial capital and volatile returns limit near-term feasibility.'],
+ 'cooperatives':[[4,3,3,5,3,3],'Members vote directly. Displaced workers and nonmembers may have no say.'],
+ 'knowledge-commons':[[5,4,3,4,3,5],'Open materials travel cheaply. Computing costs and maintenance remain barriers.'],
+ 'participatory-planning':[[4,4,3,5,3,2],'Residents can set local priorities. Large-scale coordination and participation take time.'],
+ 'zero-marginal-cost':[[3,4,3,4,4,4],'Shared generation can reduce waste, but grids and storage still need financing.'],
+ 'postcapitalism':[[2,4,3,4,3,4],'Information sharing scales well. Replacing platform incentives across an economy is harder.'],
+ 'doughnut-economics':[[4,4,4,3,5,3],'Cities can adopt ecological and social budgets. International enforcement is less clear.'],
+ 'automated-luxury':[[1,5,2,3,2,3],'Universal abundance is an ambitious goal with demanding material and technical assumptions.'],
+ 'another-now':[[2,4,3,5,3,3],'Worker voting is clear. Replacing existing financing arrangements would be difficult.'],
+ 'governing-the-commons':[[4,3,4,5,4,2],'Local users can adjust resource rules. Large and diffuse groups may struggle to coordinate.']
+}
+export type Ballot={favorite:string,pairs:Record<string,string>,ratings:Record<string,number[]>}
+export const blank:Ballot={favorite:'',pairs:{},ratings:{}}
+export const pairKey=(a:string,b:string)=>[a,b].sort().join(':')
+export const mean=(values:number[])=>values.reduce((a,b)=>a+b,0)/values.length
+export const points=(rating:number)=>(rating-1)*25
+// Derive all totals from current ballots. A change of mind replaces the earlier choice.
+export function summarize(ballots:Ballot[]){
+ const favorites=ballots.filter(b=>b.favorite).length
+ return {favorites,rows:topics.map(({slug})=>{
+  const cards=ballots.flatMap(b=>b.ratings[slug]?[b.ratings[slug]]:[])
+  const scores=metrics.map((_,i)=>cards.length?points(mean(cards.map(c=>c[i]))):0)
+  const matches=ballots.flatMap(b=>Object.entries(b.pairs).filter(([k])=>k.split(':').includes(slug)).map(([,v])=>v))
+  const wins=matches.filter(v=>v===slug).length,ties=matches.filter(v=>v==='tie').length
+  const votes=ballots.filter(b=>b.favorite===slug).length
+  return {slug,votes,share:favorites?votes*100/favorites:0,wins,ties,games:matches.length,
+   winRate:matches.length?(wins+ties/2)*100/matches.length:0,cards:cards.length,scores,total:mean(scores)}
+ })}
+}
+
+// Illustrative rating only. Community votes are stored separately.
+examples['half-tax']=[[2,3,2,2,2,4],'An equal dividend could reach citizens nationwide. Replacing pensions and relying on volatile profits make the transition risky.']
