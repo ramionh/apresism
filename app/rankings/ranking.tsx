@@ -4,10 +4,10 @@ import {board,login,vote} from './actions'
 import {topics} from '../library'
 import {reasons,examples,metrics,pairKey,points,mean} from './score'
 
-// Keep the US comparison visible across sorts and all ranking modes.
-const benchmark=(slug:string)=>slug==='us-capitalism'?{
+// Share the reference styling across the comparison and ranking tables.
+const benchmark={
  backgroundColor:'#ffdfbd',boxShadow:'inset 4px 0 #bd3917, inset 0 1px #bd3917, inset 0 -1px #bd3917',fontWeight:700
-}:undefined
+}
 const views=['Favorites','Head-to-head','Ratings','Illustrative scores']
 const descriptions=[
  'Which model would best protect access to essentials after widespread AI job losses? Choose one favorite. The percentage is its share of all current favorite votes.',
@@ -20,6 +20,8 @@ const find=(slug:string)=>topics.find(t=>t.slug===slug)!
 // Leave new criteria unanswered when loading an earlier scorecard.
 const empty=(saved?:number[])=>metrics.map((_,i)=>saved?.[i]??0)
 export default function Ranking(){
+ // Pinning a model is independent of voting or editing a scorecard.
+ const [pinned,setPinned]=useState('us-capitalism')
  const [data,setData]=useState<State|null>(null),[view,setView]=useState(3),[metric,setMetric]=useState(-1)
  const [a,setA]=useState(topics[6].slug),[b,setB]=useState(topics[0].slug),[values,setValues]=useState(()=>empty())
  const [note,setNote]=useState(''),[busy,setBusy]=useState(false),[create,setCreate]=useState(false),[error,setError]=useState('')
@@ -82,7 +84,7 @@ export default function Ranking(){
  return <>
  <div className="row account">{data?.name?<><b>Signed in as {data.name}</b><button disabled={busy} onClick={()=>{const f=new FormData();f.set('mode','logout');authenticate(f)}}>Sign out</button></>:<><button onClick={()=>signIn()}>Sign in</button><button onClick={()=>signIn(true)}>Create account</button></>}</div>
  <div className="views">{views.map((v,i)=><button key={v} disabled={busy} aria-pressed={view===i} onClick={()=>{setView(i);setNote('');setMetric(-1)}}>{v}</button>)}</div>
- {view>=2&&<Comparison explain={explain} data={data} community={view===2} inspect={(slug,community)=>{select(slug);setView(community?2:3);setMetric(-1);requestAnimationFrame(()=>panel.current?.scrollIntoView())}}/>}
+ {view>=2&&<Comparison pinned={pinned} setPinned={setPinned} explain={explain} data={data} community={view===2} inspect={(slug,community)=>{select(slug);setView(community?2:3);setMetric(-1);requestAnimationFrame(()=>panel.current?.scrollIntoView())}}/>}
  <section id="scorecard" ref={panel} className="ballot"><small>{view===3?'Illustration only · No votes':views[view]}</small><p>{descriptions[view]}</p>
  <div className={view===1?'duel':''}><div><label>{view===1?'Model A':'Model'}<select value={a} disabled={busy} onChange={e=>select(e.target.value)}>{options()}</select></label>
  {view!==2&&summary(a)}
@@ -101,7 +103,7 @@ export default function Ranking(){
  {view>=2&&<label>Rank by<select value={metric} onChange={e=>setMetric(Number(e.target.value))}><option value="-1">Overall score</option>{metrics.map(([m],i)=><option key={m} value={i}>{m}</option>)}</select></label>}
  <p>{view===3?'AI illustration only. Select a name to inspect its scorecard.':!data?'Loading results…':!rows.some(r=>r.active)?'No votes in this category yet. Unranked models appear alphabetically.':'Small samples can change quickly. Models without votes in this category are unranked.'}</p>
  <table><thead><tr><th>Rank</th><th>Model</th><th>{view<2?'Share / %':'Score / 100'}</th>{view!==3&&<th>{['Votes','Matches','Ratings'][view]}</th>}</tr></thead>
- <tbody>{rows.map(r=><tr key={r.slug} style={benchmark(r.slug)}><td>{r.active?rows.findIndex(o=>o.score===r.score)+1:'—'}</td><td><button disabled={busy} onClick={()=>{select(r.slug);panel.current?.scrollIntoView()}}>{r.name}</button></td><td>{!r.active?'—':<button className="reason" aria-haspopup="dialog" onClick={()=>explain(r.slug,metric)}>{r.score.toFixed(1)}</button>}</td>{view!==3&&<td>{r.count}</td>}</tr>)}</tbody></table>
+ <tbody>{rows.map(r=><tr key={r.slug} style={r.slug===pinned?benchmark:undefined}><td>{r.active?rows.findIndex(o=>o.score===r.score)+1:'—'}</td><td><button disabled={busy} onClick={()=>{select(r.slug);panel.current?.scrollIntoView()}}>{r.name}</button></td><td>{!r.active?'—':<button className="reason" aria-haspopup="dialog" onClick={()=>explain(r.slug,metric)}>{r.score.toFixed(1)}</button>}</td>{view!==3&&<td>{r.count}</td>}</tr>)}</tbody></table>
  {detail&&<ScoreDetail {...detail} view={view} data={data} show={explain} dismiss={()=>setDetail(null)}/>}
  <dialog ref={dialog} aria-labelledby="access" onCancel={e=>{if(busy)e.preventDefault()}}>
  <button className="close" aria-label="Close" disabled={busy} onClick={()=>dialog.current?.close()}>×</button>
@@ -119,7 +121,7 @@ export default function Ranking(){
 }
 
 // Compare like sources only. Unrated community cells must never appear as zeroes.
-function Comparison({data,community,inspect,explain}:{explain:(slug:string,index:number)=>void,data:State|null,community:boolean,inspect:(slug:string,community:boolean)=>void}){
+function Comparison({pinned,setPinned,data,community,inspect,explain}:{pinned:string,setPinned:(slug:string)=>void,explain:(slug:string,index:number)=>void,data:State|null,community:boolean,inspect:(slug:string,community:boolean)=>void}){
 
  // Measure wrapped headings so the benchmark sits flush below them at any zoom.
  const header=useRef<HTMLTableSectionElement>(null)
@@ -144,7 +146,7 @@ function Comparison({data,community,inspect,explain}:{explain:(slug:string,index
   return {slug,name,cells:[overall,...values].map(v=>v===null?null:Math.round(v*10)/10)}
  }).sort((a,b)=>{
   // The reference row is independent of the selected sort and vote count.
-  const priority=Number(!!benchmark(b.slug))-Number(!!benchmark(a.slug))
+  const priority=Number(b.slug===pinned)-Number(a.slug===pinned)
   if(priority)return priority
   const direction=ascending?1:-1
   const names=a.name.localeCompare(b.name,'en')
@@ -154,7 +156,8 @@ function Comparison({data,community,inspect,explain}:{explain:(slug:string,index
   return (x-y)*direction||names
  })
  // Compare the displayed values within this view. Never treat an absent vote as zero.
- const reference=entries.find(entry=>entry.slug==='us-capitalism')?.cells
+ const reference=entries.find(entry=>entry.slug===pinned)?.cells
+ const pinnedName=find(pinned).name
  const higher={backgroundColor:'#cdeed9',color:'#06532f'}
  const lower={backgroundColor:'#fbd5d2',color:'#86221e'}
  const equal={backgroundColor:'#efeee8',color:'#393934'}
@@ -163,9 +166,14 @@ function Comparison({data,community,inspect,explain}:{explain:(slug:string,index
   <a className="line" href="#scorecard">{community?"Rate a model ↓":"View a scorecard ↓"}</a></div>
   <p>{community?(!data?'Loading ratings…':'Only ratings submitted for this scenario count. A dash means nobody has rated that criterion yet.'):'Illustrative AI judgments about post-scarcity outcomes, separate from community votes.'} Scores run from 0 to 100. Overall is the equally weighted mean of available metrics.</p>
   <details><summary>How the {metrics.length} metrics work</summary><p>Ratings of 1 through 5 correspond to 0, 25, 50, 75 and 100 points. Use 1 if a model fails the test after wage loss, 3 if it works only under additional conditions and 5 if it holds up broadly. For cross-border flows, score openness directly. Earlier general votes are stored separately.</p>{metrics.map(([label,q])=><p key={label}><b>{label}</b> · {q}</p>)}</details>
-  <p>US capitalism stays pinned for comparison. Sort the other models by any heading. Select it again to reverse. Select a score to see why it earned that rating, or a model to open its scorecard.</p>
+  <label style={{display:'block',maxWidth:480}}>Pin a model for comparison
+   <select value={pinned} onChange={e=>setPinned(e.target.value)}>
+    {[...topics].sort((a,b)=>a.name.localeCompare(b.name,'en')).map(t=><option key={t.slug} value={t.slug}>{t.name}</option>)}
+   </select>
+  </label>
+  <p>Sort the other models by any heading. Select it again to reverse. Select a score to see why it earned that rating, or a model to open its scorecard.</p>
   <p style={{display:'flex',alignItems:'center',flexWrap:'wrap',gap:8,fontSize:14}}>
-   <strong>Compared with US capitalism</strong>
+   <strong>Compared with {pinnedName}</strong>
    {[{style:higher,label:'↑ Higher'},{style:lower,label:'↓ Lower'},{style:equal,label:'= Same'}].map(({style,label})=><span key={label} style={{...style,padding:'4px 10px',borderRadius:4}}>{label}</span>)}
    {community&&<span>Unshaded when either score is missing.</span>}
   </p>
@@ -173,13 +181,13 @@ function Comparison({data,community,inspect,explain}:{explain:(slug:string,index
    <table aria-label={community?'Community ratings':'Illustrative AI scores'}><thead ref={header}><tr>{headings.map((h,i)=><th key={h} scope="col" aria-sort={column===i?(ascending?'ascending':'descending'):undefined}>
     <button title={metrics[i-2]?.[1]} onClick={()=>{setAscending(column===i?!ascending:i===0);setColumn(i)}}>{h} <span aria-hidden="true">{column===i?(ascending?'↑':'↓'):'↕'}</span></button>
    </th>)}</tr></thead>
-   <tbody>{entries.map(({slug,name,cells})=><tr key={slug} style={benchmark(slug)?{...benchmark(slug),position:'sticky',top:offset,zIndex:2}:undefined}><th scope="row" style={benchmark(slug)}><button onClick={()=>inspect(slug,community)}>{name}</button></th>{cells.map((v,i)=>{
+   <tbody>{entries.map(({slug,name,cells})=><tr key={slug} style={slug===pinned?{...benchmark,position:'sticky',top:offset,zIndex:2}:undefined}><th scope="row" style={slug===pinned?benchmark:undefined}><button onClick={()=>inspect(slug,community)}>{name}</button></th>{cells.map((v,i)=>{
     const base=reference?.[i]
-    const comparable=slug!=='us-capitalism'&&base!=null&&v!=null
+    const comparable=slug!==pinned&&base!=null&&v!=null
     const tone=!comparable?undefined:v>base?higher:v<base?lower:equal
     const symbol=tone===higher?'↑':tone===lower?'↓':tone===equal?'=':''
     const comparison=tone===higher?'higher than':tone===lower?'lower than':'equal to'
-    const hint=tone?' · '+comparison+' US capitalism ('+base+')':''
+    const hint=tone?' · '+comparison+' '+pinnedName+' ('+base+')':''
     return <td key={i} style={tone}>{v===null?'—':
      <button className="reason" aria-haspopup="dialog" aria-label={name+' · '+headings[i+1]+' · '+v+' out of 100'+hint} onClick={()=>explain(slug,i-1)}>
       {symbol&&<span aria-hidden="true">{symbol} </span>}{v.toFixed(i===0||v%1?1:0)}
