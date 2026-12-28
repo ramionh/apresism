@@ -121,6 +121,18 @@ export default function Ranking(){
 // Compare like sources only. Unrated community cells must never appear as zeroes.
 function Comparison({data,community,inspect,explain}:{explain:(slug:string,index:number)=>void,data:State|null,community:boolean,inspect:(slug:string,community:boolean)=>void}){
 
+ // Measure wrapped headings so the benchmark sits flush below them at any zoom.
+ const header=useRef<HTMLTableSectionElement>(null)
+ const [offset,setOffset]=useState(0)
+ useEffect(()=>{
+  const node=header.current
+  if(!node)return
+  const measure=()=>setOffset(node.getBoundingClientRect().height)
+  const observer=new ResizeObserver(measure)
+  measure()
+  observer.observe(node)
+  return ()=>observer.disconnect()
+ },[])
  const [column,setColumn]=useState(1)
  const [ascending,setAscending]=useState(false)
  const headings=['Model','Overall',...metrics.map(([label])=>label)]
@@ -131,6 +143,9 @@ function Comparison({data,community,inspect,explain}:{explain:(slug:string,index
   const overall=community?(row?.cards?row.total:null):points(mean(sample))
   return {slug,name,cells:[overall,...values].map(v=>v===null?null:Math.round(v*10)/10)}
  }).sort((a,b)=>{
+  // The reference row is independent of the selected sort and vote count.
+  const priority=Number(!!benchmark(b.slug))-Number(!!benchmark(a.slug))
+  if(priority)return priority
   const direction=ascending?1:-1
   const names=a.name.localeCompare(b.name,'en')
   if(!column)return names*direction
@@ -143,12 +158,12 @@ function Comparison({data,community,inspect,explain}:{explain:(slug:string,index
   <a className="line" href="#scorecard">{community?"Rate a model ↓":"View a scorecard ↓"}</a></div>
   <p>{community?(!data?'Loading ratings…':'Only ratings submitted for this scenario count. A dash means nobody has rated that criterion yet.'):'Illustrative AI judgments about post-scarcity outcomes, separate from community votes.'} Scores run from 0 to 100. Overall is the equally weighted mean of available metrics.</p>
   <details><summary>How the {metrics.length} metrics work</summary><p>Ratings of 1 through 5 correspond to 0, 25, 50, 75 and 100 points. Use 1 if a model fails the test after wage loss, 3 if it works only under additional conditions and 5 if it holds up broadly. For cross-border flows, score openness directly. Earlier general votes are stored separately.</p>{metrics.map(([label,q])=><p key={label}><b>{label}</b> · {q}</p>)}</details>
-  <p>Sort by any heading. Select it again to reverse. Select a score to see why it earned that rating, or a model to open its scorecard.</p>
+  <p>US capitalism stays pinned for comparison. Sort the other models by any heading. Select it again to reverse. Select a score to see why it earned that rating, or a model to open its scorecard.</p>
   <div className="sheet" role="region" aria-label="Scrollable model comparison" tabIndex={0}>
-   <table aria-label={community?'Community ratings':'Illustrative AI scores'}><thead><tr>{headings.map((h,i)=><th key={h} scope="col" aria-sort={column===i?(ascending?'ascending':'descending'):undefined}>
+   <table aria-label={community?'Community ratings':'Illustrative AI scores'}><thead ref={header}><tr>{headings.map((h,i)=><th key={h} scope="col" aria-sort={column===i?(ascending?'ascending':'descending'):undefined}>
     <button title={metrics[i-2]?.[1]} onClick={()=>{setAscending(column===i?!ascending:i===0);setColumn(i)}}>{h} <span aria-hidden="true">{column===i?(ascending?'↑':'↓'):'↕'}</span></button>
    </th>)}</tr></thead>
-   <tbody>{entries.map(({slug,name,cells})=><tr key={slug} style={benchmark(slug)}><th scope="row" style={benchmark(slug)}><button onClick={()=>inspect(slug,community)}>{name}</button></th>{cells.map((v,i)=><td key={i} style={slug==='us-capitalism'||v===null?undefined:{backgroundColor:'rgba(19, 113, 91,'+(v/460)+')'}}>{v===null?'—':<button className="reason" aria-haspopup="dialog" aria-label={name+' · '+headings[i+1]+' · '+v+' out of 100'} onClick={()=>explain(slug,i-1)}>{v.toFixed(i===0||v%1?1:0)}</button>}</td>)}</tr>)}</tbody></table>
+   <tbody>{entries.map(({slug,name,cells})=><tr key={slug} style={benchmark(slug)?{...benchmark(slug),position:'sticky',top:offset,zIndex:2}:undefined}><th scope="row" style={benchmark(slug)}><button onClick={()=>inspect(slug,community)}>{name}</button></th>{cells.map((v,i)=><td key={i} style={slug==='us-capitalism'||v===null?undefined:{backgroundColor:'rgba(19, 113, 91,'+(v/460)+')'}}>{v===null?'—':<button className="reason" aria-haspopup="dialog" aria-label={name+' · '+headings[i+1]+' · '+v+' out of 100'} onClick={()=>explain(slug,i-1)}>{v.toFixed(i===0||v%1?1:0)}</button>}</td>)}</tr>)}</tbody></table>
   </div>
  </section>
 }
