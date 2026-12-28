@@ -224,3 +224,18 @@ dialog button:disabled{opacity:.6;cursor:wait}
 #compare tbody tr:hover :is(th,td){box-shadow:inset 0 0 0 50px #db70321c}
 #compare .sheet :focus-visible{outline:2px solid #df622c;outline-offset:-2px}
 @media(max-width:650px){#compare tr th:first-child{max-width:135px;overflow-wrap:anywhere}#compare table{font-size:13px}}
+
+/* Make the entire score cell a target and distinguish it without relying on color. */
+#compare .sheet td:has(.reason){padding:0}
+#compare .sheet td .reason,.ranking .reason{display:inline-block;min-height:40px;padding:6px;text-decoration:underline dotted;text-underline-offset:4px;cursor:pointer}
+#compare .sheet td .reason{width:100%;text-align:center}
+#compare .sheet td .reason:is(:hover,:focus-visible),.ranking .reason:hover{background:#213d34;color:#fff;text-decoration:underline}
+.ranking dialog.why{width:min(580px,94vw);max-height:88dvh;overscroll-behavior:contain;padding:clamp(20px,4vw,38px);text-align:left;overflow-wrap:anywhere}
+.ranking .why small{display:block;margin:0 40px 16px 0;line-height:1.5}
+.ranking .why h3{font-size:clamp(26px,4vw,36px);line-height:1.1}
+.ranking .why .whyValue,.ranking .why .breakdown{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;border-top:var(--rule);padding:12px 0;text-align:left;text-decoration:none}
+.ranking .why .whyValue{font-size:18px;color:#943214;border-bottom:var(--rule)}
+.ranking .why b{white-space:nowrap;font-variant-numeric:tabular-nums}
+.ranking .why .breakdown:hover{background:#e5e7d9}
+.ranking .why h4{border-top:var(--rule);padding-top:20px;margin:22px 0 0}
+.ranking .why p a{text-decoration:underline;color:#923517;font-weight:600}
