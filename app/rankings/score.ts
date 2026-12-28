@@ -53,3 +53,6 @@ export function summarize(ballots:Ballot[]){
    winRate:matches.length?(wins+ties/2)*100/matches.length:0,cards:cards.length,scores,total:mean(scores)}
  })}
 }
+
+// Illustrative rating only. Community votes are stored separately.
+examples['half-tax']=[[2,3,2,2,2,4],'An equal dividend could reach citizens nationwide. Replacing pensions and relying on volatile profits make the transition risky.']
