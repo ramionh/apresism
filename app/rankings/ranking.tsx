@@ -6,10 +6,10 @@ import {examples,metrics,pairKey,points,mean} from './score'
 
 const views=['Favorites','Head-to-head','Ratings','Illustrative scores']
 const descriptions=[
- 'Your account gets one favorite. The percentage is its share of all current favorite votes.',
- 'Pick the better of two models or call a tie. Each pair counts once per account. A win earns one point and a tie earns half. The score is points divided by matches, as a percentage.',
- 'Rate every criterion from 1 (very weak) to 5 (excellent). Each step adds 25 points, from 0 to 100. Overall scores average available criteria equally. Older ballots count only for the criteria answered. A dash means no ratings yet. Re-rating replaces your scorecard.',
- 'These are illustrative judgments by AI, separate from all community votes. Each criterion runs from 1 to 5 and each step adds 25 points from 0 to 100. All eleven criteria have equal weight. For openness, 1 means tightly restricted, 3 means mixed or unspecified and 5 means broadly open. Select a model below to see the reasoning.'
+ 'Which model would best protect access to essentials after widespread AI job losses? Choose one favorite. The percentage is its share of all current favorite votes.',
+ 'Which model would serve more people if AI displaced most paid work? Choose one or call a tie. Each pair counts once per account. A win earns one point and a tie earns half. The score is points divided by matches, as a percentage.',
+ 'Assume AI has displaced paid work for years. Rate every criterion from 1 (very weak) to 5 (excellent). Each step adds 25 points, from 0 to 100. Overall scores average available criteria equally. Earlier general ballots are kept separate from this scenario. A dash means no ratings yet. Re-rating replaces your scorecard.',
+ 'These are illustrative AI judgments about life after widespread wage loss, separate from all community votes. Each criterion runs from 1 to 5 and each step adds 25 points from 0 to 100. All eleven criteria have equal weight. For openness, 1 means tightly restricted, 3 means mixed or unspecified and 5 means broadly open. Select a model below to see the reasoning.'
 ]
 type State=Awaited<ReturnType<typeof board>>
 const find=(slug:string)=>topics.find(t=>t.slug===slug)!
@@ -46,7 +46,7 @@ export default function Ranking(){
   if(!data?.name){signIn();return}
   setBusy(true);setNote('')
   try{
-   const message=await vote(['favorite','pair','rate'][view],a,b,pick,values)
+   const message=await vote(['favorite','pair','rate'][view],a,b,pick,values,'post-scarcity-v1')
    if(message){setNote(message);return}
    if(await refresh())setNote('Your vote is saved. Rankings updated.')
   }catch{setNote('Could not confirm your vote. Refresh to check your ballot.')}
@@ -131,10 +131,10 @@ function Comparison({data,community,inspect}:{data:State|null,community:boolean,
   return (x-y)*direction||names
  })
  return <section id="compare">
-  <div className="row"><h2>Compare {entries.length} models</h2>
+  <div className="row"><h2>Compare {entries.length} models after AI displacement</h2>
   <a className="line" href="#scorecard">{community?"Rate a model ↓":"View a scorecard ↓"}</a></div>
-  <p>{community?(!data?'Loading ratings…':'Only submitted ratings count. A dash means nobody has rated that criterion yet.'):'Illustrative AI judgments, separate from community votes.'} Scores run from 0 to 100. Overall is the equally weighted mean of available metrics.</p>
-  <details><summary>How the {metrics.length} metrics work</summary><p>Ratings of 1 through 5 correspond to 0, 25, 50, 75 and 100 points. Earlier ballots count only where a rating was supplied.</p>{metrics.map(([label,q])=><p key={label}><b>{label}</b> · {q}</p>)}</details>
+  <p>{community?(!data?'Loading ratings…':'Only ratings submitted for this scenario count. A dash means nobody has rated that criterion yet.'):'Illustrative AI judgments about post-scarcity outcomes, separate from community votes.'} Scores run from 0 to 100. Overall is the equally weighted mean of available metrics.</p>
+  <details><summary>How the {metrics.length} metrics work</summary><p>Ratings of 1 through 5 correspond to 0, 25, 50, 75 and 100 points. Use 1 if a model fails the test after wage loss, 3 if it works only under additional conditions and 5 if it holds up broadly. For cross-border flows, score openness directly. Earlier general votes are stored separately.</p>{metrics.map(([label,q])=><p key={label}><b>{label}</b> · {q}</p>)}</details>
   <p>Sort by any heading. Select it again to reverse. Choose a model to open its scorecard.</p>
   <div className="sheet" role="region" aria-label="Scrollable model comparison" tabIndex={0}>
    <table aria-label={community?'Community ratings':'Illustrative AI scores'}><thead><tr>{headings.map((h,i)=><th key={h} scope="col" aria-sort={column===i?(ascending?'ascending':'descending'):undefined}>

@@ -12,7 +12,9 @@ const hash=(v:string)=>createHash('sha256').update(v).digest('hex')
 const random=()=>randomBytes(32).toString('hex')
 const valid=(s:string)=>/^[a-z0-9_-]{3,28}$/.test(s)
 const account=(name:string)=>'accounts/'+hash(name)+'.json'
-const ledger='votes/board.json'
+// Preserve votes/board.json as the general poll. Only new scenario votes belong here.
+const scenario='post-scarcity-v1'
+const ledger='votes/'+scenario+'.json'
 const options={httpOnly:true,secure:true,sameSite:'lax' as const,path:'/'}
 // Keep account material and individual ballots in separate, server-only private files.
 async function read<T>(path:string){
@@ -68,7 +70,9 @@ export async function login(form:FormData){
  jar.set(session,name+'.'+token,{...options,maxAge})
  return ''
 }
-export async function vote(mode:string,a:string,b:string,pick:string,values:number[]){
+export async function vote(mode:string,a:string,b:string,pick:string,values:number[],version:string){
+ // Reject votes from an old page whose questions predate this scenario.
+ if(version!==scenario)return 'Reload the page to vote on the post-scarcity scenario.'
  const user=await current()
  if(!user)return 'Sign in to vote.'
  const known=(slug:string)=>topics.some(t=>t.slug===slug)
