@@ -72,7 +72,8 @@ export const examples:Record<string,[number[],string]>={
  "automated-luxury":[[3,5,4,3,2,4,3,3,3,5,4],"Universal provision directly addresses lost paychecks. Extending high consumption to everyone strains energy and materials."],
  "another-now":[[3,4,4,5,3,4,3,2,4,4,5],"Voting shares let workers direct AI profits, but access for people who never enter a firm needs a separate guarantee."],
  "governing-the-commons":[[3,4,3,5,4,2,3,3,3,3,4],"Communities can set rules for shared compute and energy. Local agreements may leave outsiders without access to regional infrastructure."],
- "half-tax":[[3,4,3,2,3,4,3,3,3,3,3],"The dividend draws on profits and consumption as wages recede. Weak spending or delayed gains could shrink payouts just as retirement benefits disappear."],
+ // Score the essay’s favorable transition independently of community ballots.
+ "half-tax":[[3,5,4,2,3,4,4,3,3,4,4],"Best-case scenario. Strong collections support a gross annual dividend of about $19,732 per citizen. Retiree protections improve security, but the federal funding gap remains open."],
  "us-capitalism":[[3,2,2,3,2,5,3,4,2,2,2],"Private investment can scale AI output. Without broad ownership or replacement income, many households lose the means to buy it."],
  "democratic-socialism":[[4,4,4,5,3,4,4,2,4,4,5],"Public investment and shared ownership can spread AI returns beyond employees if nonworkers retain voting rights and access."],
  "communism":[[3,5,4,3,3,3,3,1,3,5,5],"Distribution by need removes reliance on wages. The unresolved test is who settles competing claims to scarce homes and care."],
@@ -423,17 +424,17 @@ export const reasons:Record<string,Record<string,string>>={
     "Egalitarianism": "Self-governance reduces reliance on distant owners if members can challenge leaders."
   },
   "half-tax": {
-    "Viability": "Profit and consumption taxes survive payroll decline if sales and taxable gains hold up.",
-    "Fairness": "Equal citizen dividends spread automation revenue, though some retirees could lose benefits.",
-    "Resilience": "Dividends continue without jobs but shrink if consumption and profits fall.",
-    "Democratic voice": "Receiving a check gives citizens little direct control over automated firms.",
-    "Sustainability": "Taxing consumption may reduce demand but does not target resource intensity.",
-    "Scalability": "A national dividend can reach many households once payment and tax systems work.",
-    "Free flow of goods": "A domestic consumption tax raises prices without necessarily discriminating against imports.",
-    "Free flow of capital": "Taxing realized gains affects incentives without directly specifying transfer controls.",
-    "Social justice": "Uniform payments limit screening but eligibility and retirement disputes need remedies.",
-    "Equality": "Dividends narrow income gaps while pension losses and asset concentration complicate results.",
-    "Egalitarianism": "Untaxed wages and cash payments improve autonomy without changing corporate control."
+    "Viability": "Revenue can survive falling payrolls, but even favorable collections leave a $2.124 trillion federal gap before retirement supplements.",
+    "Fairness": "Every citizen, including each child, shares in taxable AI profits without having to own shares or hold a job. Noncitizen residents pay VAT without receiving the dividend.",
+    "Resilience": "About $1,644 a month per citizen could sustain spending between jobs. Existing retirees keep the higher benefit if supplements are funded. A slump in sales would reduce payments.",
+    "Democratic voice": "The public can scrutinize the proposed budgets, but workers gain no binding vote over automation or plant closures.",
+    "Sustainability": "A broad VAT can temper demand, but it taxes a resource-efficient product at the same rate as a wasteful one.",
+    "Scalability": "One equal payment can reach households across industries without checking job status. Verifying taxable sales and separating owner profits from wages still take administrative capacity.",
+    "Free flow of goods": "Imports face the same VAT as domestic products and exports are zero-rated. This keeps trade open, though full pass-through turns a $100 purchase into a $150 bill.",
+    "Free flow of capital": "Investors can move funds across borders, but a 50% tax on realized gains can discourage selling old assets to finance new ventures.",
+    "Social justice": "Universal citizen payments avoid a work test and the proposed transition protects retirees. Noncitizens remain excluded and the plan specifies no appeal process for automated denials.",
+    "Equality": "A flat dividend replaces a larger share of a low income. In the favorable case four citizens receive $78,928 a year, but ownership of AI assets remains concentrated.",
+    "Egalitarianism": "A dividend that continues when someone turns down a shift gives workers more freedom to bargain or provide care. Owners still control the automated equipment."
   },
   "us-capitalism": {
     "Viability": "Firms can finance automation, but demand weakens when customers lose earnings.",
