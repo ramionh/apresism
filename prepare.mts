@@ -9,5 +9,5 @@ if(!existsSync('public/commons.webp')){
  await sharp(Buffer.from(await response.arrayBuffer())).resize(2200).webp({quality:86}).toFile('public/commons.webp')
 }
 // Explicitly list publication files. Never bundle credentials, caches or local environment files.
-const files=['package.json','prepare.mts','tsconfig.json','public/commons.webp','app/global.d.ts','app/layout.tsx','app/page.tsx','app/lab.tsx','app/models.ts','app/style.css','app/icon.svg','app/submit.ts','app/proposal.tsx','app/library.ts','app/forum/layout.tsx','app/forum/page.tsx','app/forum/[slug]/page.tsx','app/forum/actions.ts','app/forum/discussion.tsx','app/reveal.tsx','app/rankings/page.tsx','app/rankings/score.ts','app/rankings/actions.ts','app/rankings/ranking.tsx']
+const files=['public/half-tax-2.html','package.json','prepare.mts','tsconfig.json','public/commons.webp','app/global.d.ts','app/layout.tsx','app/page.tsx','app/lab.tsx','app/models.ts','app/style.css','app/icon.svg','app/submit.ts','app/proposal.tsx','app/library.ts','app/forum/layout.tsx','app/forum/page.tsx','app/forum/[slug]/page.tsx','app/forum/actions.ts','app/forum/discussion.tsx','app/reveal.tsx','app/rankings/page.tsx','app/rankings/score.ts','app/rankings/actions.ts','app/rankings/ranking.tsx']
 writeFileSync('public/apresism-source.zip',zipSync(Object.fromEntries(files.map(path=>[path,readFileSync(path)]))))
