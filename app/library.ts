@@ -302,14 +302,15 @@ export function category(topic:typeof topics[number]){
 // Keep the private working paper separate from public background on VAT.
 topics.push({
  slug:'half-tax', name:'The Half Tax', author:'',
- question:'Could a dividend replace retirement checks and share the gains from automation?',
+ question:'If AI can do five days of work in four, who can afford Friday off?',
  parts:[
-  'The Half Tax Economic Evaluation (private working paper, §2) proposes ending US federal, state and local taxes on labor income, including payroll taxes on workers and employers. It would tax corporate profits after deducting wages, realized personal capital gains and domestic consumption at 50% each. The consumption tax uses invoice credits. A $100 purchase before VAT would cost $150. Citizens would split half of all receipts equally. The federal government would receive 25%, states 18% and municipalities 7%. The dividend would replace Social Security retirement benefits and federal civilian and military pensions.',
-  'Hiring could become cheaper. If a business automates instead and earns higher taxable profits, citizens would share in those gains even without a paycheck.',
-  'A retiree could lose more in benefits than the dividend pays, especially if sellers pass the tax on to shoppers. Owners could recast profits as wages or delay selling assets. The evaluation flags a federal funding gap even before adding protections for retirees (§§11–12, 19–20).',
-  'Compare household purchasing power by age and income under current policy, the proposal and a version that honors accrued pensions. Vary how much VAT reaches prices and how long investors delay sales. Report the share of households losing income and the budget gap at each level of government.'
+  'The Half Tax would end income and payroll taxes on work, including employer payroll taxes. Instead, it would tax corporate profits after wages, realized personal capital gains and consumption at 50% each. Half the receipts would go equally to citizens, including children. The federal government would get 25%, states 18% and municipalities 7%.',
+  'In the best case, strong compliance and a broad tax base yield $12.544 trillion using 2025 inputs. That gives each citizen about $19,732 a year, even without a job. A family of four would receive $78,928. If a 50% VAT adds $30,000 to a $60,000 shopping basket, that leaves $48,928 before other tax and benefit changes.',
+  'The dividend would eventually replace Social Security retirement payments and federal pensions. The best case protects existing retirees with the higher of their earned benefit or the dividend. Even before those supplements, the model leaves a $2.124 trillion federal gap, $349 billion above the baseline deficit. A single adult buying the same basket would pay more VAT than the dividend covers.',
+  'Test actual taxable sales and delayed capital gains before setting payments. Track purchasing power by household size, income and age. Publish a budget that funds retirement guarantees and essential services before phasing in the full dividend.'
  ],
  refs:[
+  ['Apresism · The Half Tax — A Citizen Dividend for the Age of AI', 'https://docs.google.com/document/d/1YGjPap4dxf-bgTqyAlpWd_h-P16hICmhcY8otVZ415I/view', 'The best-case scenario behind our illustrative scores. The dividend is a gross estimate using 2025 inputs, not a forecast.'],
   ['Tax Policy Center · How would a VAT be collected?', 'https://taxpolicycenter.org/briefing-book/how-would-vat-be-collected', 'Explains how businesses offset tax paid on inputs against tax collected on sales.'],
   ['Tax Policy Center · Who would bear the burden of a VAT?', 'https://taxpolicycenter.org/briefing-book/who-would-bear-burden-vat', 'Examines how the burden varies across households. Neither article evaluates the Half Tax package.']
  ]
