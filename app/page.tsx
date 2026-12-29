@@ -42,7 +42,7 @@ export default function Home(){
  </section>
  <section id="models" className="paper">
  <small><i/> 02 &nbsp; / &nbsp; Model library</small><h2>{topics.length} ways to rethink the economy.</h2>
- <p>Explore public policies, research and imagined economies. Fiction lets us question assumptions. It cannot tell us whether a system works in practice. Each review separates the source from our assessment and proposed experiment.</p><a className="line" href="/rankings">Compare models and vote →</a><p className="jumps"><a href="#half-tax">The Half Tax ↓</a> &nbsp; <a href="#star-trek">Explore fiction ↓</a> &nbsp; <a href="#job-guarantee">New policies and research ↓</a></p>
+ <p>Explore public policies, research and imagined economies. Fiction lets us question assumptions. It cannot tell us whether a system works in practice. Each review separates the source from our assessment and proposed experiment.</p><a className="line" href="/rankings">Compare models and vote →</a><p className="jumps"><a href="#half-tax">Half Tax 2.0 ↓</a> &nbsp; <a href="#star-trek">Explore fiction ↓</a> &nbsp; <a href="#job-guarantee">New policies and research ↓</a></p>
  {/* Keep every case accessible directly from the library index. */}
  <h3 id="systems">Economic systems and case studies</h3>
  <p>Use these comparisons to test a proposal against an existing economy or a political theory. Each case highlights one institutional choice.</p>

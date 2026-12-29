@@ -301,16 +301,19 @@ export function category(topic:typeof topics[number]){
 
 // Keep the private working paper separate from public background on VAT.
 topics.push({
- slug:'half-tax', name:'The Half Tax', author:'',
- question:'If AI can do five days of work in four, who can afford Friday off?',
+ // Retain the original slug for ballots, bookmarks and forum posts.
+ slug:'half-tax', name:'Half Tax 2.0', author:'',
+ question:'Can a citizen dividend survive when AI makes both labor and goods cheaper?',
  parts:[
-  'The Half Tax would end income and payroll taxes on work, including employer payroll taxes. Instead, it would tax corporate profits after wages, realized personal capital gains and consumption at 50% each. Half the receipts would go equally to citizens, including children. The federal government would get 25%, states 18% and municipalities 7%.',
-  'In the best case, strong compliance and a broad tax base yield $12.544 trillion using 2025 inputs. That gives each citizen about $19,732 a year, even without a job. A family of four would receive $78,928. If a 50% VAT adds $30,000 to a $60,000 shopping basket, that leaves $48,928 before other tax and benefit changes.',
-  'The dividend would eventually replace Social Security retirement payments and federal pensions. The best case protects existing retirees with the higher of their earned benefit or the dividend. Even before those supplements, the model leaves a $2.124 trillion federal gap, $349 billion above the baseline deficit. A single adult buying the same basket would pay more VAT than the dividend covers.',
-  'Test actual taxable sales and delayed capital gains before setting payments. Track purchasing power by household size, income and age. Publish a budget that funds retirement guarantees and essential services before phasing in the full dividend.'
+  'Half Tax 2.0 ends taxes on work, including payroll taxes. It retains 50% rates on corporate profits, realized individual capital gains and domestic consumption. Citizens, including children, share half of receipts equally. The federal government gets 33%, states 12% and municipalities 5%. New measures would tax land value, excess profits and financial trades, collect resource royalties and limit deferral of capital gains.',
+  'At the $16 trillion annual target, each citizen would receive about $25,168 before consumption taxes. A public investment fund with elected citizen trustees could share automation returns even as falling prices erode VAT receipts. The target assumes no fund income.',
+  'The revised split cuts the earlier federal gap to $1.12 trillion at unchanged collections, shifting costs to states and cities. Raising another $3.456 trillion is an unproven target. Even then, only $20 billion remains above adjusted federal spending before retirement supplements and disability and survivor protections.',
+  'Pilot payments and human review of denials. Compare purchasing power by age, income and family size after VAT. Stress-test tax receipts, local services and the guarantee that existing retirees receive at least their earned benefit before full conversion.'
  ],
  refs:[
-  ['Apresism · The Half Tax — A Citizen Dividend for the Age of AI', 'https://docs.google.com/document/d/1YGjPap4dxf-bgTqyAlpWd_h-P16hICmhcY8otVZ415I/view', 'The best-case scenario behind our illustrative scores. The dividend is a gross estimate using 2025 inputs, not a forecast.'],
+  ['Apresism · Half Tax 2.0 — The Automation Dividend Economy', '/half-tax-2.html', 'Read the full proposal, budget test and transition safeguards behind these illustrative ratings.'],
+  ['Half Tax 2.0 · Google Doc', 'https://docs.google.com/document/d/1H87SlzSVZKxoDJ2AWY6rZulS-3Je26PRAwxkWnyi1G8/view', 'View the original policy paper in Google Docs.'],
+  ['Apresism · The Half Tax — A Citizen Dividend for the Age of AI', 'https://docs.google.com/document/d/1YGjPap4dxf-bgTqyAlpWd_h-P16hICmhcY8otVZ415I/view', 'Earlier proposal and favorable $12.544 trillion scenario used for comparison.'],
   ['Tax Policy Center · How would a VAT be collected?', 'https://taxpolicycenter.org/briefing-book/how-would-vat-be-collected', 'Explains how businesses offset tax paid on inputs against tax collected on sales.'],
   ['Tax Policy Center · Who would bear the burden of a VAT?', 'https://taxpolicycenter.org/briefing-book/who-would-bear-burden-vat', 'Examines how the burden varies across households. Neither article evaluates the Half Tax package.']
  ]
