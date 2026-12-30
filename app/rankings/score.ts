@@ -48,6 +48,11 @@ export const metrics=[
 ]
 // Scenario judgments on the 1–5 scale. These never enter the community ledger.
 export const examples:Record<string,[number[],string]>={
+ // Illustrative judgments for proposals whose pilots have yet to run.
+ "citizen-founder-homestead":[[3,4,3,3,2,4,4,3,3,3,4],"More people can start a firm, but a business opportunity cannot guarantee an income."],
+ "physical-abundance-pact":[[4,4,4,3,4,3,3,3,3,4,3],"Cheaper essentials help even when paychecks shrink, provided new capacity reaches residents."],
+ "universal-capitalist-republic":[[3,4,3,3,3,4,4,4,3,4,4],"Shared returns reach displaced workers, but dividends can fall just when families need them."],
+ "civic-renaissance":[[3,4,2,4,3,3,3,3,4,3,4],"People gain time and places to spend it together, but shorter hours only help where jobs remain."],
  // Assess the design under displacement and discount implementation uncertainty.
  "singularity-utopia":[[5,5,5,5,5,5,5,3,5,5,5],"This ideal assumes cooperation succeeds everywhere. Its score describes life under that assumption. It says nothing about how likely that outcome is."],
  "singularity-indifference":[[3,3,3,4,3,3,4,4,3,2,3],"Human institutions remain in charge. Local ownership determines whether cheap production translates into secure lives."],
@@ -116,6 +121,58 @@ export function summarize(ballots:Ballot[]){
 
 // Key explanations by stable model and metric names so sorting never changes the rationale.
 export const reasons:Record<string,Record<string,string>>={
+ "citizen-founder-homestead":{
+  "Viability": "Annual credits need a durable revenue source as payrolls shrink.",
+  "Fairness": "Adults without collateral get tools before making their first sale.",
+  "Resilience": "Portable insurance cushions a closure, but customers can disappear across an entire region.",
+  "Democratic voice": "Founders can switch providers without gaining a vote over platform rules.",
+  "Sustainability": "Subsidized computing increases demand without a power or water budget.",
+  "Scalability": "Digital credits travel easily, though robot finance needs local lenders.",
+  "Free flow of goods": "Open interfaces help shops reach foreign buyers, subject to customs rules.",
+  "Free flow of capital": "Loans support new firms locally while credits cannot be sold or moved abroad.",
+  "Social justice": "Access rules help excluded founders, but a rejected borrower lacks a dedicated appeal.",
+  "Equality": "Tool access narrows the startup gap while the busiest sellers can still dominate.",
+  "Egalitarianism": "Portable benefits make it easier to leave a boss or platform."
+},
+ "physical-abundance-pact":{
+  "Viability": "Land revenue can finance infrastructure even as labor income falls.",
+  "Fairness": "Renters benefit when new supply limits the rent increase near transit.",
+  "Resilience": "Homes and power plants keep serving families through long job losses, though rent is still due.",
+  "Democratic voice": "Town ownership gives residents leverage, but expedited reviews narrow the time to object.",
+  "Sustainability": "Compact housing and clean power reduce pressure if grid and habitat checks hold.",
+  "Scalability": "Construction crews and transmission lines take time to expand.",
+  "Free flow of goods": "Standard designs simplify sourcing without removing import barriers.",
+  "Free flow of capital": "Investors can finance projects but must share local gains.",
+  "Social justice": "Reviews still need a way for displaced tenants to obtain remedies.",
+  "Equality": "Lower essential bills matter most to households with little income.",
+  "Egalitarianism": "Affordable homes widen choices, but utilities still control connections."
+},
+ "universal-capitalist-republic":{
+  "Viability": "Resource rents persist after automation, but replacing payroll revenue remains unproven.",
+  "Fairness": "Children inherit a stake regardless of family wealth, though older adults miss the initial deposit.",
+  "Resilience": "Diversification limits a single firm’s losses while a broad crash still hits household budgets.",
+  "Democratic voice": "A trust can represent workers, but owning shares need not give them voting control.",
+  "Sustainability": "Diversification spreads financial risk without limiting emissions or water use.",
+  "Scalability": "Indexed accounts can expand nationally once trust administration is in place.",
+  "Free flow of goods": "Open markets remain available to automated firms, though monopolies may limit choice.",
+  "Free flow of capital": "Diversified funds can invest internationally subject to worker equity obligations.",
+  "Social justice": "Portable claims survive layoffs, but excluded workers need a route to challenge eligibility.",
+  "Equality": "Equal starting deposits narrow inherited gaps without eliminating private fortunes.",
+  "Egalitarianism": "A portable asset gives workers more freedom to reject bad terms."
+},
+ "civic-renaissance":{
+  "Viability": "Payroll incentives lose reach when entire occupations disappear.",
+  "Fairness": "Pay protections include hourly workers and fellowships recognize unpaid care.",
+  "Resilience": "A shorter workweek offers little income protection when there is no employer left.",
+  "Democratic voice": "Time off and meeting spaces make participation easier without guaranteeing binding votes.",
+  "Sustainability": "Fewer commutes could save energy, but leisure travel may offset savings.",
+  "Scalability": "Libraries can host programs widely, while shift coverage is harder to replicate.",
+  "Free flow of goods": "Open platforms help exchange ideas but leave physical trade rules intact.",
+  "Free flow of capital": "Local grants do little to change cross-border financing.",
+  "Social justice": "Privacy protections and support for carers reduce exclusion, though grant decisions need review.",
+  "Equality": "Equal weekly pay preserves existing wage gaps and leaves unemployed people behind.",
+  "Egalitarianism": "People gain recognition and time outside paid employment without a public reputation score."
+},
   "singularity-utopia": {
     "Viability": "Public production meets needs directly even after wage revenues vanish.",
     "Fairness": "Everyone shares the output without buying stock or holding a job.",
