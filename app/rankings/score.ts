@@ -48,6 +48,8 @@ export const metrics=[
 ]
 // Scenario judgments on the 1–5 scale. These never enter the community ledger.
 export const examples:Record<string,[number[],string]>={
+ // Favorable receipts are a scenario input, never a community vote.
+ "half-tax-republic":[[4,5,4,5,4,4,4,2,4,5,5],"Best case under $16.5 trillion in assumed net receipts. The protected dividend shares income while a rotating chamber shares budget authority. Collection and local solvency remain unproven."],
  // Score the favorable scenario while retaining limits on implementation.
  "citizens-lottery":[[3,5,4,5,3,3,3,4,5,4,5],"Paid service gives ordinary residents authority over AI wealth. Results depend on independent evidence, adequate tax revenue and a representative draw."],
  // Illustrative judgments for proposals whose pilots have yet to run.
@@ -123,6 +125,19 @@ export function summarize(ballots:Ballot[]){
 
 // Key explanations by stable model and metric names so sorting never changes the rationale.
 export const reasons:Record<string,Record<string,string>>={
+ "half-tax-republic":{
+   "Viability":"Assumed annual receipts leave $85 billion federally after modeled protections. A $500 billion collection shortfall erases that margin and creates an $80 billion gap.",
+   "Fairness":"A child or displaced worker gets the same share of receipts as a major shareholder. Public panels cannot reduce individual shares.",
+   "Resilience":"Reserves and a separate investment fund cushion lost wages. The dividend still declines if consumption and profits fall together.",
+   "Democratic voice":"Paid panels control discretionary spending at each level. Members can question competing experts and residents can challenge decisions.",
+   "Sustainability":"The inherited water and extraction limits constrain resource use. Local panels can fund cleaner infrastructure, but no national electricity ceiling follows.",
+   "Scalability":"One national payment formula serves all citizens. Local panels distribute the workload, though training and independent audits take staff.",
+   "Free flow of goods":"Domestic and imported goods receive equal VAT treatment and exports are zero-rated. High checkout prices still limit access.",
+   "Free flow of capital":"The trading levy and rules on realizing gains make portfolio changes costly. Citizen control of spending does not remove these costs.",
+   "Social justice":"Care support opens service to caregivers, and human appeals and court review protect access. Noncitizen residents pay VAT without receiving the dividend.",
+   "Equality":"In the favorable case, equal payments replace a large share of lost income for poorer families and panels direct services to neglected neighborhoods. Private wealth gaps persist.",
+   "Egalitarianism":"A protected income lets workers turn down unsafe jobs. A person without campaign donors has the same budget vote as a wealthy fellow panelist."
+ },
  "citizens-lottery":{
    "Viability":"Royalties and investment income can outlast payrolls. The tax cost of the guaranteed floor remains untested.",
    "Fairness":"Residents without shares receive the same cash payout as investors and can direct project spending.",
