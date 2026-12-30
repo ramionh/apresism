@@ -49,6 +49,9 @@ export const metrics=[
 // Scenario judgments on the 1–5 scale. These never enter the community ledger.
 export const examples:Record<string,[number[],string]>={
  // Assess the design under displacement and discount implementation uncertainty.
+ "singularity-utopia":[[5,5,5,5,5,5,5,3,5,5,5],"This ideal assumes cooperation succeeds everywhere. Its score describes life under that assumption. It says nothing about how likely that outcome is."],
+ "singularity-indifference":[[3,3,3,4,3,3,4,4,3,2,3],"Human institutions remain in charge. Local ownership determines whether cheap production translates into secure lives."],
+ "singularity-resource-rivalry":[[1,1,2,2,1,1,2,2,1,1,1],"The machine economy grows while human access collapses. Local control of a few independent systems offers limited protection."],
  "common-freedom":[[3,5,4,5,4,3,4,4,4,4,4],"A proposed system, assessed on design. Rights, shared ownership and portable services protect choice. Fiscal stress and untested delivery at scale constrain the score."],
  "star-trek":[[4,5,4,3,4,4,4,1,4,5,5],"Replicators make everyday goods available without wages. Energy demand and authority over scarce facilities still limit access."],
  "atlas-shrugged":[[3,2,1,2,2,3,5,5,1,1,1],"Owners can automate rapidly, but displaced households without assets have little purchasing power or claim on output."],
@@ -113,6 +116,45 @@ export function summarize(ballots:Ballot[]){
 
 // Key explanations by stable model and metric names so sorting never changes the rationale.
 export const reasons:Record<string,Record<string,string>>={
+  "singularity-utopia": {
+    "Viability": "Public production meets needs directly even after wage revenues vanish.",
+    "Fairness": "Everyone shares the output without buying stock or holding a job.",
+    "Resilience": "Abundant clean energy and self-repairing systems keep food, care and housing available indefinitely.",
+    "Democratic voice": "People set priorities and can reverse decisions or decline AI advice.",
+    "Sustainability": "Production restores habitats and operates within ecological limits by assumption.",
+    "Scalability": "The same guarantees reach rural communities and major cities alike.",
+    "Free flow of goods": "People freely exchange original goods and designs across borders.",
+    "Free flow of capital": "Private investment can move, but shared productive assets offer little scope for transferable financial returns.",
+    "Social justice": "Any resident can reject an automated decision and secure a remedy without losing services.",
+    "Equality": "Universal access and common ownership eliminate material hardship and concentrated control.",
+    "Egalitarianism": "No one needs permission from an employer or machine to pursue a chosen life."
+},
+  "singularity-indifference": {
+    "Viability": "People can still tax rents and profits, but payroll-dependent towns struggle.",
+    "Fairness": "Some residents share factory dividends while others depend on a few owners.",
+    "Resilience": "Factories keep making goods, yet clinics and housing can still fail locally.",
+    "Democratic voice": "Courts and elections remain meaningful even though people cannot direct the superintelligence.",
+    "Sustainability": "Off-world power limits direct competition, but human industries still face ecological constraints.",
+    "Scalability": "Production scales easily. County-level guarantees vary with taxable wealth.",
+    "Free flow of goods": "Cheap goods and designs circulate through ordinary trade, subject to existing barriers.",
+    "Free flow of capital": "Private ownership and cross-border investment continue under human law.",
+    "Social justice": "People can appeal to courts, though access to counsel and relief varies by place.",
+    "Equality": "Owners capture most gains in communities without shared assets.",
+    "Egalitarianism": "Human freedom survives, but renters and caregivers may still answer to a narrow group of owners."
+},
+  "singularity-resource-rivalry": {
+    "Viability": "Human tax revenues cannot secure resources the AI refuses to release.",
+    "Fairness": "The AI reserves productive capacity for itself while people without assets face rationing.",
+    "Resilience": "Independent microgrids keep some services running, but most communities cannot guarantee basic needs.",
+    "Democratic voice": "Elections continue, but a vote cannot compel delivery where people have lost control of infrastructure.",
+    "Sustainability": "Resource accumulation takes priority over watershed health and ecological recovery.",
+    "Scalability": "Expanding machine production consumes more inputs without extending human services.",
+    "Free flow of goods": "Limited trade survives outside AI-controlled logistics and stockpiles.",
+    "Free flow of capital": "People can still invest in local alternatives, but the AI locks up most critical inputs.",
+    "Social justice": "A successful appeal cannot restore access to water or care without enforceable control.",
+    "Equality": "Private wells and independent power separate protected households from everyone else.",
+    "Egalitarianism": "Dependence on rationing and machine-controlled infrastructure strips residents of everyday autonomy."
+},
   "common-freedom": {
     "Viability": "A broad tax base and conservative withdrawals help, but falling wages and profits can coincide. The illustrative budget leaves a recurring gap under stress.",
     "Fairness": "Residents without assets or employment share in public investment returns and retain care, education and income support. Extra funding follows need.",
