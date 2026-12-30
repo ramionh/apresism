@@ -749,4 +749,21 @@ export const thriving=[
     ]
   }
 ]
+// Keep the lottery's decision rights and the fund's spending limits explicit.
+thriving.push({
+  slug: 'citizens-lottery',
+  name: 'The Citizens’ Lottery Republic',
+  author: '',
+  question: 'What if you could decide how America spends its AI dividend without ever running for office?',
+  parts: [
+    'Sortition means choosing public decision-makers by lottery. Each year an independent commission draws 500 adults to serve staggered two-year terms in a 1,000-seat Citizens’ House. The draw balances region, age, income and other demographics. Service is voluntary, paid and job-protected, with accessible meetings, childcare and eldercare. Congress sets taxes and protects a minimum income and essential services. The House decides how to spend the surplus from a public fund that owns diversified equities and collects royalties on publicly financed AI. After reserves, half the annual payout goes equally to residents. The House assigns the other half to public projects after open hearings. Courts can overturn rights violations.',
+    'In the best case, Maya, an Atlanta home health aide, draws a seat. A proposed fleet of autonomous shuttles looks excellent on average. She asks to see the first arrival at each clinic. The earliest bus reaches her mother’s dialysis center forty minutes after appointments begin. The House requires early routes and wheelchair access before it releases funds. Her mother can now get to treatment on her own. Maya keeps her morning shifts, and the same rule reaches rural patients who never testified.',
+    'A lottery can shift power to the people who write the briefing papers. A contractor could quietly omit missed appointments from its dashboard. Members can summon competing experts, commission independent analyses and publish dissent. Residents can challenge exclusions through an independent ombudsman. Auditors publish refusal rates and spending by neighborhood. If investment returns fall, project grants shrink before the protected floor, which still requires tax funding.',
+    'Pair 12 similar US counties and randomly assign one in each pair to use a paid citizens’ assembly for three years. Give both groups the same $5 million annual mobility budget. Elected councils allocate the comparison funds. Publish the rules in advance. Count missed visits due to transport, travel time, costs per completed trip and access gaps by income and disability. Expand only if missed visits fall at least 15% relative to comparison counties, gaps narrow and spending stays within budget. This tests local allocation. National funding needs a separate trial.'
+  ],
+  refs: [
+    ['Citizens’ Assembly of Ireland · How members are selected','https://citizensassembly.ie/about/faq/','Ireland provides a precedent for random invitations and representative selection. Binding control of an AI fund is our proposal.'],
+    ['OECD · Good Practice Principles for Deliberative Processes','https://www.oecd.org/content/dam/oecd/en/topics/policy-issue-focus/innovative-citizen-participation/good-practice-principles-for-deliberative-processes-for-public-decision-making.pdf','Guidance on representative draws, participation expenses and access to evidence. The Atlanta story illustrates a possible outcome.']
+  ]
+})
 topics.push(...thriving)
