@@ -669,3 +669,84 @@ export const singularities=[
   }
 ]
 topics.push(...singularities)
+
+// Keep original policy proposals separate from fictional outcomes.
+export const thriving=[
+  {
+    "slug": "citizen-founder-homestead",
+    "name": "The Citizen-Founder Homestead",
+    "author": "",
+    "question": "What happens when AI turns every American into an owner of productive capacity instead of a recipient of a check?",
+    "parts": [
+      "Every adult receives annual, nontransferable credits for AI tools and access to low-interest robotics loans. Health coverage, retirement savings and income insurance travel with the person. Open interfaces let founders move their data between providers. Licensing pools pay creators when companies train models on their work.",
+      "An Ohio machinist could lease two robots and sell custom parts nationwide. Keeping the customer list when switching software would let a small shop keep more of each sale.",
+      "Platforms could still control discovery. Scarce chips could push prices up, and a tooling credit does little for someone caring for a parent who cannot take on another job.",
+      "Offer $10,000 per participant each year for three years in five midsized metros, alongside portable health coverage and one-stop licensing. Compare firm survival, median household income, retention and burnout with matched metros."
+    ],
+    "refs": [
+      [
+        "US Small Business Administration · Microloans",
+        "https://www.sba.gov/loans/microloans/",
+        "A precedent for financing equipment. Universal AI credits would be a new benefit."
+      ]
+    ]
+  },
+  {
+    "slug": "physical-abundance-pact",
+    "name": "The Physical Abundance Pact",
+    "author": "",
+    "question": "What if AI’s biggest dividend isn’t cheaper software, but radically cheaper housing, energy, and healthcare?",
+    "parts": [
+      "Cities allow qualifying homes by right, preapprove modular designs and use AI to check codes, environmental impacts and grid connections. Host towns receive discounted power and a stake in infrastructure. A higher tax on land than buildings recovers some transit-area land gains. Hospitals and schools reinvest administrative savings in staff time.",
+      "A family could rent near transit and spend less on power. At the clinic, the same nurse could spend more of each visit with the patient.",
+      "If the grid lags behind data centers, bills could rise first. Legal delays could let landowners capture savings, and rushed reviews could miss hazards.",
+      "Compare five high-cost coastal metros and five older heartland cities with similar places outside the pact for five years. Track rent relative to income, electricity prices, emergency department waits and environmental violations."
+    ],
+    "refs": [
+      [
+        "US Department of Energy · Distributed Energy Resource Interconnection Roadmap",
+        "https://www.energy.gov/sites/default/files/2025-01/i2X%20DER%20Interconnection%20Roadmap.pdf",
+        "Background on grid connections. The household savings and host dividends remain proposals."
+      ]
+    ]
+  },
+  {
+    "slug": "universal-capitalist-republic",
+    "name": "The Universal Capitalist Republic (Broad-Ownership AI)",
+    "author": "",
+    "question": "How do we make every American a compounding co-owner of AI’s upside without killing innovation?",
+    "parts": [
+      "Seed tax-free, diversified accounts at birth from spectrum auctions, resource and compute leases, patent fees and proposed 1–2% warrants in publicly funded spinouts. Major automation projects and firms claiming AI incentives would put shares into portable trusts for retained and displaced workers. Remove payroll taxes on the first $100,000 of earnings and seek replacement revenue from monopoly rents and land and spectrum gains.",
+      "A laid-off technician could still receive returns from the automated plant. A young adult could use accumulated savings to buy a home or start a business.",
+      "A crash could erase savings just as layoffs hit. Investors could favor monopolies that raise consumer prices. Political favoritism and insufficient replacement revenue could undermine the accounts.",
+      "Follow a state birth cohort and worker trusts in two industrial or technology corridors for ten years. Compare median wealth, wealth gaps, job transitions and startup formation with matched groups. Model a simultaneous 40% market decline."
+    ],
+    "refs": [
+      [
+        "US Department of Labor · Employee ownership",
+        "https://www.dol.gov/agencies/ebsa/about-ebsa/our-activities/programs-and-initiatives/employee-ownership-initiative/tools-and-resources/employee-ownership",
+        "Employee ownership is a precedent. Birth accounts and automatic grants to displaced workers extend beyond it."
+      ]
+    ]
+  },
+  {
+    "slug": "civic-renaissance",
+    "name": "The Civic Renaissance & Time-Dividend Society",
+    "author": "",
+    "question": "Once AI handles the drudgery, how do we turn saved time into stronger families, real mastery, and vibrant communities instead of isolation?",
+    "parts": [
+      "Reward employers that turn verified AI productivity gains into 28–32 hour workweeks without cutting pay. Pair private, free AI tutoring with libraries, workshops and sports facilities. Stipends and tax credits recognize care and civic work without scoring reputations. Require transparent feeds, interoperable platforms and safeguards for young users.",
+      "A parent could coach after school and learn woodworking at the library. A paid fellowship could give a neighbor time to help an older resident stay connected.",
+      "Salaried workers could gain free Fridays while hourly staff cover their shifts. Political favoritism could shape fellowships, and time alone online could deepen isolation.",
+      "Randomize a three-year rollout of 32-hour incentives and neighborhood grants across cities. Verify output per hour and weekly pay for hourly and salaried staff separately. Track loneliness, family time, youth literacy, civic participation and local spending."
+    ],
+    "refs": [
+      [
+        "University of Cambridge · David Frayne on the four-day week trial",
+        "https://www.cam.ac.uk/stories/cambridge-festival-speaker-spotlight-david-frayne",
+        "Background on shorter workweeks. The proposed trial also tests community investment."
+      ]
+    ]
+  }
+]
+topics.push(...thriving)
