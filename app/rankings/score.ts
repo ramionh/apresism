@@ -48,6 +48,8 @@ export const metrics=[
 ]
 // Scenario judgments on the 1–5 scale. These never enter the community ledger.
 export const examples:Record<string,[number[],string]>={
+ // Assess the design under displacement and discount implementation uncertainty.
+ "common-freedom":[[3,5,4,5,4,3,4,4,4,4,4],"A proposed system, assessed on design. Rights, shared ownership and portable services protect choice. Fiscal stress and untested delivery at scale constrain the score."],
  "star-trek":[[4,5,4,3,4,4,4,1,4,5,5],"Replicators make everyday goods available without wages. Energy demand and authority over scarce facilities still limit access."],
  "atlas-shrugged":[[3,2,1,2,2,3,5,5,1,1,1],"Owners can automate rapidly, but displaced households without assets have little purchasing power or claim on output."],
  "anarres":[[2,4,4,4,4,2,2,1,4,5,4],"Sharing output keeps access independent of employment. A community short of energy may struggle to procure equipment from outside."],
@@ -111,6 +113,19 @@ export function summarize(ballots:Ballot[]){
 
 // Key explanations by stable model and metric names so sorting never changes the rationale.
 export const reasons:Record<string,Record<string,string>>={
+  "common-freedom": {
+    "Viability": "A broad tax base and conservative withdrawals help, but falling wages and profits can coincide. The illustrative budget leaves a recurring gap under stress.",
+    "Fairness": "Residents without assets or employment share in public investment returns and retain care, education and income support. Extra funding follows need.",
+    "Resilience": "Automatic support and portable care cushion long job losses. Money alone cannot create nurses, accessible homes or emergency reserves.",
+    "Democratic voice": "Proportional elections, workplace seats and a resident panel that can force a second vote create several routes to challenge automation decisions. Courts protect dissent.",
+    "Sustainability": "Regional water and emissions caps limit resource use by automated production. Imported goods can shift environmental damage elsewhere.",
+    "Scalability": "National standards help, but staffing clinics, housing appeals and local deliberation require strong institutions. No country has tested this package at scale.",
+    "Free flow of goods": "Open trade supports access to low-cost automated goods. Environmental and safety rules can increase compliance costs for exporters.",
+    "Free flow of capital": "Investment and repatriation remain open. Taxing profits and enforcing competition rules may deter some mobile investment.",
+    "Social justice": "Legal aid, offline corrections and continuing urgent support during appeals help people challenge automated denials. Enforcement depends on reviewer capacity.",
+    "Equality": "Need-weighted services and a tapered income floor narrow gaps in daily living standards. Private ownership of AI can still concentrate wealth.",
+    "Egalitarianism": "People can decline work and keep essential services. Tenants and patients remain dependent on local administrators when capacity is scarce."
+},
   "star-trek": {
     "Viability": "Replicators can supply staples without wage revenue, provided the power grid stays online.",
     "Fairness": "Access to replicated goods needs neither a job nor shares in the machines.",
