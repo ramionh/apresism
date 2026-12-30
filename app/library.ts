@@ -311,9 +311,9 @@ topics.push({
   'Pilot payments and human review of denials. Compare purchasing power by age, income and family size after VAT. Stress-test tax receipts, local services and the guarantee that existing retirees receive at least their earned benefit before full conversion.'
  ],
  refs:[
-  ['Apresism · Half Tax 2.0 — The Automation Dividend Economy', '/half-tax-2.html', 'Read the full proposal, budget test and transition safeguards behind these illustrative ratings.'],
+  ['America After AI · Half Tax 2.0 — The Automation Dividend Economy', '/half-tax-2.html', 'Read the full proposal, budget test and transition safeguards behind these illustrative ratings.'],
   ['Half Tax 2.0 · Google Doc', 'https://docs.google.com/document/d/1H87SlzSVZKxoDJ2AWY6rZulS-3Je26PRAwxkWnyi1G8/view', 'View the original policy paper in Google Docs.'],
-  ['Apresism · The Half Tax — A Citizen Dividend for the Age of AI', 'https://docs.google.com/document/d/1YGjPap4dxf-bgTqyAlpWd_h-P16hICmhcY8otVZ415I/view', 'Earlier proposal and favorable $12.544 trillion scenario used for comparison.'],
+  ['America After AI · The Half Tax — A Citizen Dividend for the Age of AI', 'https://docs.google.com/document/d/1YGjPap4dxf-bgTqyAlpWd_h-P16hICmhcY8otVZ415I/view', 'Earlier proposal and favorable $12.544 trillion scenario used for comparison.'],
   ['Tax Policy Center · How would a VAT be collected?', 'https://taxpolicycenter.org/briefing-book/how-would-vat-be-collected', 'Explains how businesses offset tax paid on inputs against tax collected on sales.'],
   ['Tax Policy Center · Who would bear the burden of a VAT?', 'https://taxpolicycenter.org/briefing-book/who-would-bear-burden-vat', 'Examines how the burden varies across households. Neither article evaluates the Half Tax package.']
  ]
@@ -536,4 +536,74 @@ export const comparisons=[
     ]
   }
 ]
+// Append the proposal without reordering existing reviews or changing ballot keys.
+comparisons.push({
+  "slug": "common-freedom",
+  "name": "The Common Freedom Republic",
+  "author": "America After AI original proposal",
+  "question": "Could you afford to leave a bad job, challenge a public official and still keep your home and your health care?",
+  "parts": [
+    "A parliamentary democracy protects civil liberties through independent courts. Residents get education, health care, housing support and a minimum income regardless of employment. Private firms, cooperatives and public utilities compete where feasible. Workers help govern large firms. A diversified public trust shares investment income with residents.",
+    "A shorter workweek could give a parent time to care for family. The income supplement cushions lost pay, public services follow the person and an independent human reviewer can reverse a wrongful denial.",
+    "A government can promise care faster than it can train nurses or build homes. If automation shrinks wages and profits together, even a broad tax base can fall short. The dividend is variable and cannot finance guaranteed services.",
+    "Compare phased service expansion and income support across matched districts. Count how many people meet all six quality-of-life standards, check the worst-served groups separately and publish the net cost. Rights apply everywhere from day one."
+  ],
+  "refs": [
+    [
+      "UN · International Covenant on Civil and Political Rights",
+      "https://www.ohchr.org/sites/default/files/ccpr.pdf#page=11",
+      "The legal starting point for due process, expression, political participation and equal protection."
+    ],
+    [
+      "OECD · Innovative Citizen Participation",
+      "https://www.oecd.org/en/publications/innovative-citizen-participation-and-new-democratic-institutions_339306da-en.html",
+      "A review of nearly 300 deliberative practices informs the use of paid citizen panels. It does not establish that panels always improve decisions."
+    ],
+    [
+      "Jackson, Johnson and Persico · School finance reforms",
+      "https://www.nber.org/papers/w20847",
+      "US school funding reforms produced larger long-run gains for children from low-income families. The study concerns sustained spending, not a particular tutoring program."
+    ],
+    [
+      "Baicker and colleagues · The Oregon Experiment",
+      "https://www.nejm.org/doi/10.1056/NEJMsa1212321",
+      "The Medicaid lottery helps distinguish financial protection from clinical improvements over two years."
+    ],
+    [
+      "Government of Canada · At Home/Chez Soi",
+      "https://www.canada.ca/en/news/archive/2014/04/minister-bergen-applauds-world-leading-homelessness-study-officially-launches-housing-first-approach-canada.html",
+      "Two-year Housing First results for people experiencing homelessness and mental illness. They do not estimate the effect of rezoning."
+    ],
+    [
+      "OECD · Brick by Brick",
+      "https://www.oecd.org/en/publications/brick-by-brick_b453b043-en/full-report/component-10.html",
+      "How planning rules and local government decisions shape housing supply and affordability."
+    ],
+    [
+      "Jones and Marinescu · Alaska’s permanent dividend",
+      "https://www.nber.org/papers/w24312",
+      "A modest annual dividend showed no overall employment decline. The result cannot predict the effects of a national living income."
+    ],
+    [
+      "Norwegian Ministry of Finance · National budget, chapter 3",
+      "https://www.regjeringen.no/contentassets/26d92992a661415897b093c0678fa6de/en-gb/sved/chapter3.pdf#page=23",
+      "The expected real return guides long-run withdrawals. Norway’s oil wealth cannot be assumed elsewhere."
+    ],
+    [
+      "ILO · Generative AI and jobs",
+      "https://www.ilo.org/publications/generative-ai-and-jobs-2025-update?facet=app&mode=dark",
+      "Occupational exposure measures tasks that could change. It does not tell us how many jobs will disappear."
+    ],
+    [
+      "OECD · How’s Life? 2024",
+      "https://www.oecd.org/content/dam/oecd/en/publications/reports/2024/11/how-s-life-2024_bdcf2f9f/90ba854a-en.pdf#page=27",
+      "A framework for evaluating living conditions, well-being and disparities beyond national output."
+    ],
+    [
+      "OECD · Collective bargaining and job quality",
+      "https://www.oecd.org/en/publications/good-jobs-for-all-in-a-changing-world-of-work_9789264308817-en/full-report/component-12.html",
+      "Reviews bargaining arrangements and trade-offs for pay, employment and working conditions."
+    ]
+  ]
+})
 topics.push(...comparisons)

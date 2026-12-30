@@ -102,7 +102,7 @@ export const references:Record<string,string[][]>={
     [
       "World Bank · Participatory budgeting",
       "https://documents.worldbank.org/curated/en/113141468193759381/pdf/434090WP0Box3211Dec1061Eng01PUBLIC1.pdf#page=9",
-      "Discusses participation across the budget cycle. The energy allocation example above is an Apresism proposal."
+      "Discusses participation across the budget cycle. The energy allocation example above is an America After AI proposal."
     ]
   ]
 }

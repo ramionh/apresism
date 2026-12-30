@@ -2,8 +2,71 @@ import {Reveal} from './reveal'
 import {Lab} from './lab'
 import {topics,discord,comparisons} from './library'
 import {Proposal} from './proposal'
+// Render the full brief on the server and keep the voting payload small.
+const brief=[
+  [
+    "A Friday off, or a Friday without pay?",
+    "Imagine a pharmacy automates its inventory and cuts Maya’s week from five shifts to four. Her rent stays the same. Under this proposal, she keeps her doctor and her daughter’s school place. A cash supplement rises automatically as earnings fall. Her coworkers can bargain over whether the next productivity gain becomes higher pay, shorter hours or both. She can leave for a competitor, start a cooperative or spend Friday caring for her father.",
+    "The aim is to give more people real choices over their time. This is an original America After AI proposal for a high-income democracy, not a tested national system. The ILO measures how AI could change tasks. Prolonged mass displacement is the stress test here, not a forecast."
+  ],
+  [
+    "Who governs?",
+    "Adults elect a parliament by proportional representation every four years. A majority chooses the prime minister and can replace one only by agreeing on a successor. An independent election commission oversees voting and publishes political donations. Regions run schools, clinics and housing under national access standards. Grants follow population, health needs, poverty and local costs so that a poor tax base does not dictate a child’s future.",
+    "Each year a paid panel of residents drawn by lot to reflect the population hears competing budgets, questions officials and can force a second recorded parliamentary vote. Childcare, translation and disability access make service practical. The panel cannot cancel an election or overrule a court. OECD research informs the process. Its specific powers are a design choice."
+  ],
+  [
+    "Human rights and freedom",
+    "Everyone under the state’s authority has equal protection, due process, privacy and freedom of speech, religion, movement, association and peaceful dissent. People can organize a union, own property, publish criticism and refuse work without losing essentials. No majority may vote away a minority’s basic rights. Courts with staggered, nonrenewable appointments can strike down violations. Emergency powers expire after 30 days unless renewed by parliament and remain reviewable.",
+    "No social score or automated system may make a final adverse benefits decision. A resident can see the evidence, correct it offline and obtain a written human decision within seven days. Emergency housing and necessary care continue during appeal. Independent legal aid can take a denial to court. Publish reversals and delays, never individual case files."
+  ],
+  [
+    "Education that follows the learner",
+    "Guarantee early learning, public schooling, meals, disability support and a tuition-free first vocational or higher-education qualification. Weight school grants toward disadvantage and fund rural transport. Adults can return for modular study with paid training leave. Publish completion and learning gains so weak programs lose contracts without stranding students.",
+    "US school finance reforms studied by Jackson, Johnson and Persico suggest that sustained spending increases helped lower-income children especially. Whether new money improves reading in a given district still depends on what schools do with it."
+  ],
+  [
+    "Health care that survives a job loss",
+    "Enroll residents automatically in a publicly financed plan covering primary, hospital, mental, reproductive and dental care, essential medicines and long-term support. Allow a choice of accredited public, nonprofit or private providers. Pay primary teams more for complex patients. Set urgency-based wait limits and fund an alternate provider when a clinic misses them. Publish staffing gaps alongside waiting times.",
+    "In the Oregon Medicaid experiment, coverage nearly eliminated catastrophic out-of-pocket expenses and improved depression screening results. Several physical measures showed no significant improvement after two years. Measure health and financial protection separately."
+  ],
+  [
+    "A home people can keep",
+    "Offer immediate permanent housing with voluntary support to people experiencing chronic homelessness. Expand the supply for everyone else by allowing apartments near transit, leasing public land to nonprofit builders and financing mixed-income rentals at cost. Preserve private renting and ownership. Pair new construction with relocation help and a right to return.",
+    "When homes are scarce, publish priority rules based on urgency and use a lottery among equal claims. Fund accessible alternatives during a wait. Canada’s At Home/Chez Soi study reported stable housing for 73% of Housing First participants versus 32% with usual care. That finding concerns people experiencing homelessness and mental illness. It cannot tell a city how many units to build."
+  ],
+  [
+    "Equality and a share in automation",
+    "Private firms, cooperatives and public utilities coexist. Competition authorities can require interoperability and break up abusive monopolies. Workers elect a third of large-company boards and bargain across an industry over wages, hours and automation plans. Keep trade and investment open subject to transparent competition, safety and environmental rules. Cap emissions and water use by region and auction limited permits.",
+    "Give residents an income supplement that falls by 40 cents for each additional dollar earned until it reaches zero. For example, a $1,000 monthly maximum becomes $600 at $1,000 of earnings. Someone earning $100 more keeps $60 before other taxes. Set the actual maximum from local living costs and a funded budget. Retain disability and care supplements and check combined benefit withdrawals for hidden penalties."
+  ],
+  [
+    "Who pays when payrolls shrink?",
+    "Start with existing education, health and housing budgets. Finance additional recurring costs through progressive personal income taxes covering wages and capital income, land-value taxes with hardship deferrals, and taxes on corporate profits and resource rents. Credit replaced spending only once. Publish the change in taxes, private premiums, fees and benefits by income group. This model retains taxes on earnings.",
+    "A public trust acquires diversified investments using resource proceeds and equity negotiated for public investment. Independent managers publish holdings and fees. Elected trustees oversee them, with conflict rules and an external audit. Neither ministers nor trustees can direct loans to favored firms. A dollar deposited in the trust cannot also fund today’s services."
+  ],
+  [
+    "A budget a voter can check",
+    "Illustration for a region of one million residents. Suppose expanding services costs $1,200 per resident annually and 200,000 people receive an average $400 monthly supplement. That is $1.20 billion for services and $960 million for cash. After $600 million of verified savings, the region needs $1.56 billion in new recurring receipts. On a $60 billion taxable base that equals 2.6% of the base, before behavioral changes. These are example inputs, not cost estimates.",
+    "If the base shrinks by a fifth, the same rate raises $1.248 billion. If another 50,000 people need the same supplement, the annual gap reaches $552 million. Use reserves for a temporary shock. For a persistent gap, require a public vote in parliament on revenue changes and slower expansion. Do not launch permanent entitlements on the strength of future investment gains."
+  ],
+  [
+    "The dividend comes last",
+    "Once funded, distribute up to 3% of the trust’s trailing five-year average value annually, equally to residents. Reduce payouts when needed to preserve real capital. A $10 billion fund serving one million residents would pay at most $300 each per year at that valuation. Alaska offers evidence on modest dividends and Norway illustrates long-term withdrawal discipline. Neither proves a fund can replace wages.",
+    "If AI drives prices toward zero, taxes on sales and profits may disappoint together. Publish separate scenarios for falling wages, weak profits and rising rents. A trust concentrated in the same AI firms that pay most of the taxes would compound that risk."
+  ],
+  [
+    "How to decide whether it works",
+    "Before rollout, publish six measures. Track reading proficiency by age 10, timely remedies for substantiated rights violations, the share reporting they feel free to speak or organize without fear, the gap in disposable income after housing between the median and bottom fifth, unmet medical need, and the share of people in stable housing. Also track life satisfaction, unwanted work hours, care time, emissions and public debt. Check reporting barriers rather than treating fewer complaints as success.",
+    "For the combined measure, use an annual anonymous household survey. Count a household if all school-age children meet the agreed learning threshold with appropriate accommodations, no member reports an unresolved rights violation or fear of peaceful dissent, disposable income after housing reaches 60% of the size-adjusted median, needed care was received and housing was stable for the past year. Publish the share meeting all applicable minimum standards, each result separately and outcomes by income, disability, age, region and minority status, with privacy protections. Reject proposals that violate rights. Among affordable alternatives, favor the one helping the most people meet all standards, breaking ties by the improvement for the worst-served group. A gain in average satisfaction cannot excuse a rights violation."
+  ],
+  [
+    "A test that could change our minds",
+    "Start with 12 comparable districts. Pair them by baseline need, randomly phase extra clinics, tutoring, housing support and the supplement into one district per pair, then extend successful measures to the rest. Everyone keeps current services and legal protections. Pre-register the analysis, check sample size and expand the trial if necessary. In a separate, adequately powered trial, compare the package with equal-cost cash assistance.",
+    "After three years, require at least a five-percentage-point improvement over comparison districts in the share meeting all applicable standards, no material deterioration for disadvantaged groups and a funded recurring budget. Report uncertainty and spillovers. Pause if rents absorb the supplement or waiting times grow. Follow education and health for a decade. The pilot can test services. Constitutional changes need separate democratic approval and independent review."
+  ]
+]
 const mission='If machines can do the work, who gets to live well? We believe everyone deserves a voice in deciding who owns the technology and how we share what it produces.'
-function Brand(){return <a className="brand" href="#top"><img src="/icon.svg" width="35" height="35" alt=""/>Apresism</a>}
+function Brand(){return <a className="brand" href="#top"><img src="/icon.svg" width="35" height="35" alt=""/>America After AI</a>}
 export default function Home(){
  return <main id="top"><Reveal/>
  <header><Brand/><nav><a href="#mission">Mission</a><a href="#thesis">The thesis</a><a href="#models">Models</a><a href="#research">Research</a><a href="/rankings">Rankings</a></nav><a className="outline" href="/forum">Open forum <span>↗</span></a></header>
@@ -12,13 +75,13 @@ export default function Home(){
  <div className="copy">
  <small><i/> Independent nonprofit think tank</small>
  <h1><span>What comes</span><span>after</span><span><em>capitalism?</em></span></h1>
- <p>Apresism studies how we could share wealth, power and purpose when AI can do most of the work.</p>
+ <p>America After AI studies how we could share wealth, power and purpose when AI can do most of the work.</p>
  <div className="actions"><a className="solid" href="#thesis">Read the thesis <span>↓</span></a><a className="line" href="#models">Explore models ↗</a></div>
  </div></section>
  <section id="mission" className="dark">
  <small><i/> Our mission</small>
  <h2>{mission.split(' ').map((word,i)=><span key={i} style={{animationRangeStart:'entry '+(5+i*1.3)+'%',animationRangeEnd:'entry '+(22+i*1.3)+'%'}}>{word} </span>)}</h2>
- <p>Apresism is our name for the search for an economic system after capitalism. We compare alternatives, expose their costs and invite the people affected to challenge our conclusions.</p>
+ <p>America After AI explores how people could make a living when machines do most of the work. We compare alternatives, expose their costs and invite the people affected to challenge our conclusions.</p>
  </section>
  <section id="thesis" className="paper">
  <small><i/> 01 &nbsp; / &nbsp; The founding thesis</small>
@@ -42,12 +105,17 @@ export default function Home(){
  </section>
  <section id="models" className="paper">
  <small><i/> 02 &nbsp; / &nbsp; Model library</small><h2>{topics.length} ways to rethink the economy.</h2>
- <p>Explore public policies, research and imagined economies. Fiction lets us question assumptions. It cannot tell us whether a system works in practice. Each review separates the source from our assessment and proposed experiment.</p><a className="line" href="/rankings">Compare models and vote →</a><p className="jumps"><a href="#half-tax">Half Tax 2.0 ↓</a> &nbsp; <a href="#star-trek">Explore fiction ↓</a> &nbsp; <a href="#job-guarantee">New policies and research ↓</a></p>
+ <p>Explore public policies, research and imagined economies. Fiction lets us question assumptions. It cannot tell us whether a system works in practice. Each review separates the source from our assessment and proposed experiment.</p><a className="line" href="/rankings">Compare models and vote →</a><p className="jumps"><a href="#common-freedom">The Common Freedom Republic ↓</a> &nbsp; <a href="#half-tax">Half Tax 2.0 ↓</a> &nbsp; <a href="#star-trek">Explore fiction ↓</a> &nbsp; <a href="#job-guarantee">New policies and research ↓</a></p>
  {/* Keep every case accessible directly from the library index. */}
  <h3 id="systems">Economic systems and case studies</h3>
  <p>Use these comparisons to test a proposal against an existing economy or a political theory. Each case highlights one institutional choice.</p>
  <p className="jumps" style={{display:'flex',flexWrap:'wrap',gap:'0.6rem 1.2rem'}}>{comparisons.map(c=><a key={c.slug} href={'#'+c.slug}>{c.name} ↓</a>)}</p>
  {topics.map(({name,question,parts,author,refs,slug},i)=><details key={name} id={slug}><summary><small>{String(i+1).padStart(2,'0')}</small><span>{name}{author&&<small className="by">{author}</small>}</span></summary><div className="inside"><h3>{question}</h3>{parts.map((part,j)=><p key={j}><b>{[author?'Source summary':'Mechanism','Potential benefit','Failure mode','Proposed test'][j]}</b>{part}</p>)}</div>
+ {slug==='common-freedom'&&<article style={{maxWidth:'68ch',margin:'2rem auto 4rem',lineHeight:1.55}}>
+  <small>America After AI research proposal / Full plan</small>
+  {brief.map(([title,...paragraphs])=><div key={title}><h3>{title}</h3>{paragraphs.map(p=><p key={p}>{p}</p>)}</div>)}
+  <a className="line" href="/rankings">Compare all eleven ratings →</a>
+ </article>}
  <div className="refs"><small>References</small>{refs.map(([title,url,note])=><p key={url}><a href={url} target="_blank" rel="noopener noreferrer">{title} ↗</a>{note}</p>)}<a className="line" href={"/forum/"+slug}>Discuss this model →</a></div></details>)}
  </section>
  <section id="research" className="paper">
