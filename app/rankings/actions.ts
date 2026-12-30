@@ -7,7 +7,7 @@ import {type Ballot,blank,metrics,pairKey,summarize} from './score'
 
 type User={id:string,salt:string,hash:string,token:string,until:number}
 type Ledger=Record<string,Ballot>
-const session='__Host-apresism'
+const session='__Host-americaafterai'
 const hash=(v:string)=>createHash('sha256').update(v).digest('hex')
 const random=()=>randomBytes(32).toString('hex')
 const valid=(s:string)=>/^[a-z0-9_-]{3,28}$/.test(s)

@@ -1,8 +1,8 @@
 import Ranking from './ranking'
 // Keep the public shell static. Personal data loads only through authenticated server actions.
-export const metadata={title:'Post Scarcity Economy rankings · Apresism',alternates:{canonical:'https://apresism.org/rankings'}}
+export const metadata={title:'Post Scarcity Economy rankings · America After AI',alternates:{canonical:'https://americaafterai.com/rankings'}}
 export default function Page(){
- return <><header><a className="brand" href="/"><img src="/icon.svg" alt="" width="32"/>Apresism</a><a className="outline" href="/forum">Open forum →</a></header>
+ return <><header><a className="brand" href="/"><img src="/icon.svg" alt="" width="32"/>America After AI</a><a className="outline" href="/forum">Open forum →</a></header>
  <main className="board ranking"><small><i/> Model rankings</small><h1><strong style={{fontWeight:700}}>Post Scarcity Economy</strong></h1>
  {/* Establish the same hypothetical conditions before any scores or voting controls. */}
  <div style={{maxWidth:'78ch'}}>
