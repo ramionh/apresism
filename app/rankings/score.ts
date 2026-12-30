@@ -48,6 +48,8 @@ export const metrics=[
 ]
 // Scenario judgments on the 1–5 scale. These never enter the community ledger.
 export const examples:Record<string,[number[],string]>={
+ // Score the favorable scenario while retaining limits on implementation.
+ "citizens-lottery":[[3,5,4,5,3,3,3,4,5,4,5],"Paid service gives ordinary residents authority over AI wealth. Results depend on independent evidence, adequate tax revenue and a representative draw."],
  // Illustrative judgments for proposals whose pilots have yet to run.
  "citizen-founder-homestead":[[3,4,3,3,2,4,4,3,3,3,4],"More people can start a firm, but a business opportunity cannot guarantee an income."],
  "physical-abundance-pact":[[4,4,4,3,4,3,3,3,3,4,3],"Cheaper essentials help even when paychecks shrink, provided new capacity reaches residents."],
@@ -121,6 +123,19 @@ export function summarize(ballots:Ballot[]){
 
 // Key explanations by stable model and metric names so sorting never changes the rationale.
 export const reasons:Record<string,Record<string,string>>={
+ "citizens-lottery":{
+   "Viability":"Royalties and investment income can outlast payrolls. The tax cost of the guaranteed floor remains untested.",
+   "Fairness":"Residents without shares receive the same cash payout as investors and can direct project spending.",
+   "Resilience":"Reserves and the protected floor buffer a slump, although prolonged losses can halt local projects.",
+   "Democratic voice":"A paid, rotating chamber has binding authority. Members can demand competing evidence and publish dissent.",
+   "Sustainability":"Public hearings can reveal resource costs, but no binding emissions or water budget applies.",
+   "Scalability":"A national draw is feasible in principle. Training 500 new members each year and hearing local claims are demanding.",
+   "Free flow of goods":"Project funds can purchase automated goods, but the chamber has no authority to change trade barriers.",
+   "Free flow of capital":"A diversified fund can invest across borders. Royalty obligations reduce some private returns.",
+   "Social justice":"Accessible service, an independent complaints process and judicial remedies give excluded residents several ways to challenge decisions.",
+   "Equality":"Equal payouts and targeted services narrow living-standard gaps while private fortunes persist.",
+   "Egalitarianism":"A caregiver can exercise the same budget authority as an executive without raising campaign money or risking a job."
+ },
  "citizen-founder-homestead":{
   "Viability": "Annual credits need a durable revenue source as payrolls shrink.",
   "Fairness": "Adults without collateral get tools before making their first sale.",
