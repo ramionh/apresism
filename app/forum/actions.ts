@@ -33,7 +33,7 @@ export async function change(slug:string,form:FormData){
  }
  const fail=(error:string)=>({error,posts:null})
  if(field('website'))return fail('Please try again.')
- if(mode==='post'&&(!body||body.length>1800||author.length>36||source.length>320||/^(apresism|admin|moderator|staff)/i.test(author)))return fail('Please check your comment and choose a non-staff display name.')
+ if(mode==='post'&&(!body||body.length>1800||author.length>36||source.length>320||/^(america[\s_-]*after[\s_-]*ai|admin|moderator|staff)/i.test(author)))return fail('Please check your comment and choose a non-staff display name.')
  // A competing write must never silently replace another reader’s contribution.
  for(let attempt=0;attempt<3;attempt++){
   const {path,rows,etag}=await read(slug)
