@@ -111,7 +111,7 @@ export default function Home(){
  <p>Imagine AI can improve itself faster than people can follow and can run much of the economy on its own. What happens to one family in Atlanta depends on what that intelligence wants. These fictional scenarios compare human outcomes. Their scores do not predict which future is most likely.</p>
  <p className="jumps" style={{display:'flex',flexWrap:'wrap',gap:'0.6rem 1.2rem'}}>{singularities.map(s=><a key={s.slug} href={'#'+s.slug}>{s.name} ↓</a>)}</p>
  {/* Give each proposal a direct link and preserve independent voting. */}
- <h3 id="thriving">Five ways to share the gains from AI</h3>
+ <h3 id="thriving">Six ways to share the gains from AI</h3>
  <p>What could a household gain from automation? Tools to start a business, a cheaper home, a share of the profits, more time together or a vote on how to spend the surplus. Each proposal includes a pilot to test who benefits.</p>
  <p className="jumps" style={{display:'flex',flexWrap:'wrap',gap:'0.6rem 1.2rem'}}>{thriving.map(s=><a key={s.slug} href={'#'+s.slug}>{s.name} ↓</a>)}</p>
  {/* Keep every case accessible directly from the library index. */}

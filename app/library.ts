@@ -766,4 +766,23 @@ thriving.push({
     ['OECD · Good Practice Principles for Deliberative Processes','https://www.oecd.org/content/dam/oecd/en/topics/policy-issue-focus/innovative-citizen-participation/good-practice-principles-for-deliberative-processes-for-public-decision-making.pdf','Guidance on representative draws, participation expenses and access to evidence. The Atlanta story illustrates a possible outcome.']
   ]
 })
+// Preserve both parent models and give the hybrid its own ballot and forum.
+const lotterySource = thriving.find(model => model.slug === 'citizens-lottery')!
+thriving.push({
+  slug: 'half-tax-republic',
+  name: 'The Half Tax Republic',
+  author: '',
+  question: 'What if every citizen received a share of AI wealth and anyone could help decide how to spend the public share?',
+  parts: [
+    'Half Tax 2.0 sets the distribution rules. Sortition gives ordinary people binding power over discretionary spending. Wages and payroll face zero tax. Corporate profits, realized individual capital gains and domestic consumption each face 50% rates. Land value, excess profits, resource royalties, a trading levy and limits on gains deferral broaden the base. Each dollar collected sends 50¢ to citizens equally, including children, 33¢ to the federal government, 12¢ to states and 5¢ to municipalities. An independent lottery selects 500 adults each year for staggered two-year terms in a 1,000-seat Citizens’ House, balancing geography, age and income. Members receive pay, job protection and care support. Congress sets taxes and mandatory benefits. After those obligations and reserves, the House directs the remaining federal budget through public votes. Local panels do the same for their own budgets. No panel can redirect the dividend.',
+    'Suppose net annual receipts reach $16.5 trillion. With 317.86 million eligible citizens, the $8.25 trillion citizen share pays about $25,955 each before consumption tax. In Atlanta, Maya and her daughter receive about $51,910 together. When automation cuts Maya’s shifts, she can still pay rent. She also wins a seat on her city’s panel. A contractor proposes a new parking deck, but parents show that nearby childcare closes before the late shift ends. The panel funds evening care in existing schools instead. Maya can take the shifts she wants, and so can families who never drew a seat.',
+    'The lottery cannot guarantee revenue. At $16.5 trillion the federal share is $5.445 trillion. Subtract the original $5.260 trillion adjusted budget and an assumed $100 billion for retiree top-ups, disability and survivor protections. That leaves $85 billion before new reserves or other costs. At $16 trillion the same assumptions produce an $80 billion deficit. A $100 basket can cost $150 after VAT, and noncitizens miss the dividend. Independent audits, rival expert briefs, published conflicts, human appeals and judicial review guard against capture. Professional managers run the public fund under rotating citizen oversight. Sustainable payouts split equally between citizens and services, outside these tax figures.',
+    'Test the tax plan and the lottery separately. Publish recession budgets for every tier and delay conversion until recurring revenue covers protected benefits and essential services. In six matched pairs of counties, give every pilot household the same trial dividend and each county the same per-person project budget. Randomly assign one county in each pair to a paid citizens’ panel and the other to its elected council. After three years compare after-tax purchasing power, childcare access, rent arrears and spending by neighborhood. Expand only if the lowest-income households gain purchasing power, access gaps narrow and budgets balance.'
+  ],
+  refs: [
+    ['America After AI · Half Tax 2.0 budget and safeguards','/half-tax-2.html','The original target is $16 trillion. The higher receipts here are a favorable assumption, not a revenue forecast.'],
+    ['America After AI · The Citizens’ Lottery Republic','/#citizens-lottery','The hybrid extends the original chamber’s authority to discretionary public budgets.'],
+    ...lotterySource.refs.map(([title,url]) => [title,url,'Background on representative selection and deliberation. The combined tax and budget system is an original proposal.'])
+  ]
+})
 topics.push(...thriving)
