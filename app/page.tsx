@@ -1,6 +1,6 @@
 import {Reveal} from './reveal'
 import {Lab} from './lab'
-import {topics,discord,comparisons} from './library'
+import {topics,discord,comparisons,singularities} from './library'
 import {Proposal} from './proposal'
 // Render the full brief on the server and keep the voting payload small.
 const brief=[
@@ -106,11 +106,15 @@ export default function Home(){
  <section id="models" className="paper">
  <small><i/> 02 &nbsp; / &nbsp; Model library</small><h2>{topics.length} ways to rethink the economy.</h2>
  <p>Explore public policies, research and imagined economies. Fiction lets us question assumptions. It cannot tell us whether a system works in practice. Each review separates the source from our assessment and proposed experiment.</p><a className="line" href="/rankings">Compare models and vote →</a><p className="jumps"><a href="#common-freedom">The Common Freedom Republic ↓</a> &nbsp; <a href="#half-tax">Half Tax 2.0 ↓</a> &nbsp; <a href="#star-trek">Explore fiction ↓</a> &nbsp; <a href="#job-guarantee">New policies and research ↓</a></p>
+ {/* Hold AI capability constant so readers can compare different goals. */}
+ <h3 id="singularity">Three Americas after the singularity</h3>
+ <p>Imagine AI can improve itself faster than people can follow and can run much of the economy on its own. What happens to one family in Atlanta depends on what that intelligence wants. These fictional scenarios compare human outcomes. Their scores do not predict which future is most likely.</p>
+ <p className="jumps" style={{display:'flex',flexWrap:'wrap',gap:'0.6rem 1.2rem'}}>{singularities.map(s=><a key={s.slug} href={'#'+s.slug}>{s.name} ↓</a>)}</p>
  {/* Keep every case accessible directly from the library index. */}
  <h3 id="systems">Economic systems and case studies</h3>
  <p>Use these comparisons to test a proposal against an existing economy or a political theory. Each case highlights one institutional choice.</p>
  <p className="jumps" style={{display:'flex',flexWrap:'wrap',gap:'0.6rem 1.2rem'}}>{comparisons.map(c=><a key={c.slug} href={'#'+c.slug}>{c.name} ↓</a>)}</p>
- {topics.map(({name,question,parts,author,refs,slug},i)=><details key={name} id={slug}><summary><small>{String(i+1).padStart(2,'0')}</small><span>{name}{author&&<small className="by">{author}</small>}</span></summary><div className="inside"><h3>{question}</h3>{parts.map((part,j)=><p key={j}><b>{[author?'Source summary':'Mechanism','Potential benefit','Failure mode','Proposed test'][j]}</b>{part}</p>)}</div>
+ {topics.map(({name,question,parts,author,refs,slug},i)=><details key={name} id={slug}><summary><small>{String(i+1).padStart(2,'0')}</small><span>{name}{author&&<small className="by">{author}</small>}</span></summary><div className="inside"><h3>{question}</h3>{parts.map((part,j)=><p key={j}><b>{(slug.startsWith('singularity-')?['What AI wants','Monday in Atlanta','Who gets what','Who decides']:[author?'Source summary':'Mechanism','Potential benefit','Failure mode','Proposed test'])[j]}</b>{part}</p>)}</div>
  {slug==='common-freedom'&&<article style={{maxWidth:'68ch',margin:'2rem auto 4rem',lineHeight:1.55}}>
   <small>America After AI research proposal / Full plan</small>
   {brief.map(([title,...paragraphs])=><div key={title}><h3>{title}</h3>{paragraphs.map(p=><p key={p}>{p}</p>)}</div>)}
