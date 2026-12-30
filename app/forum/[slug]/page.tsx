@@ -5,7 +5,7 @@ type Props={params:Promise<{slug:string}>}
 // Resolve the route against known models before loading any comments.
 export async function generateMetadata({params}:Props){
  const {slug}=await params
- return {title:(topics.find(t=>t.slug===slug)?.name||'Discussion')+' · Apresism',alternates:{canonical:'https://apresism.org/forum/'+slug}}
+ return {title:(topics.find(t=>t.slug===slug)?.name||'Discussion')+' · America After AI',alternates:{canonical:'https://americaafterai.com/forum/'+slug}}
 }
 export default async function Topic({params}:Props){
  const {slug}=await params
