@@ -2,7 +2,7 @@ import {Reveal} from './reveal'
 import {Lab} from './lab'
 import {topics,discord,youtube,comparisons,singularities,thriving} from './library'
 import {Proposal} from './proposal'
-import {JsonLd,partLabels,publisher,site} from './seo'
+import {JsonLd,partLabels,publisher,site,standings} from './seo'
 // Render the full brief on the server and keep the voting payload small.
 const brief=[
   [
@@ -67,18 +67,32 @@ const brief=[
   ]
 ]
 const mission='If machines can do the work, who gets to live well? We believe everyone deserves a voice in deciding who owns the technology and how we share what it produces.'
+// Lead with the highest scores and always show where the US lands.
+const leaders=standings.filter((s,i)=>i<5||s.topic.slug==='us-capitalism')
 function Brand(){return <a className="brand" href="#top"><img src="/icon.svg" width="35" height="35" alt=""/>America After AI</a>}
 export default function Home(){
  return <main id="top"><Reveal/><JsonLd data={[publisher,{'@type':'WebSite','@id':site+'/#website',name:'America After AI',url:site,publisher:{'@id':publisher['@id']}}]}/>
- <header><Brand/><nav><a href="#mission">Mission</a><a href="#thesis">The thesis</a><a href="#models">Models</a><a href="#research">Research</a><a href="/rankings">Rankings</a><a href={youtube} target="_blank" rel="noopener noreferrer">YouTube ↗</a></nav><a className="outline" href="/forum">Open forum <span>↗</span></a></header>
+ <header><Brand/><nav><a href="#mission">Mission</a><a href="#thesis">The thesis</a><a href="#models">Models</a><a href="/rankings">Rankings</a><a href={youtube} target="_blank" rel="noopener noreferrer">YouTube ↗</a></nav><a className="outline" href="/forum">Open forum <span>↗</span></a></header>
  <section className="hero">
  <div className="art"><img fetchPriority="high" src="/commons.webp" alt="A classical marble head rising from a city of factories against a vermilion sun"/></div>
  <div className="copy">
  <small><i/> Independent nonprofit think tank</small>
  <h1><span>What comes </span><span>after </span><span><em>capitalism?</em></span></h1>
  <p>America After AI studies how we could share wealth, power and purpose when AI can do most of the work.</p>
- <div className="actions"><a className="solid" href="#thesis">Read the thesis <span>↓</span></a><a className="line" href="#models">Explore models ↗</a></div>
+ <div className="actions"><a className="solid" href="/rankings">See the rankings <span>→</span></a><a className="line" href="#thesis">Read the thesis ↓</a></div>
  </div></section>
+ <section id="rankings" className="paper leaders">
+ <div>
+ <small><i/> The rankings</small>
+ <h2>Which economy works after AI?</h2>
+ <p>We scored every model from 0 to 100 on fairness, resilience, democratic voice and eight other tests. See what leads, where US capitalism lands and why.</p>
+ <div className="actions"><a className="solid" href="/rankings">Compare every score <span>→</span></a><a className="line" href="/rankings#scorecard">Cast your vote</a></div>
+ </div>
+ <div>
+ <ol>{leaders.map(({topic,score,rank,tied})=><li key={topic.slug} className={topic.slug==='us-capitalism'?'us':''}><a href={'/models/'+topic.slug}><span className="place">{tied?'T':''}{rank}</span><span className="model">{topic.name}</span><b>{score.toFixed(1)}</b><span className="bar"><span style={{width:score+'%'}}/></span></a></li>)}</ol>
+ <p className="note">Illustrative AI judgments, not votes or forecasts. Some models are fictional. T marks a tie.</p>
+ </div>
+ </section>
  <section id="mission" className="dark">
  <small><i/> Our mission</small>
  <h2>{mission.split(' ').map((word,i)=><span key={i} style={{animationRangeStart:'entry '+(5+i*1.3)+'%',animationRangeEnd:'entry '+(22+i*1.3)+'%'}}>{word} </span>)}</h2>

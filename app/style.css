@@ -253,3 +253,23 @@ dialog button:disabled{opacity:.6;cursor:wait}
 /* Keep the channel link beside the forum button on the rankings page. */
 .channel{margin-left:auto;margin-right:clamp(16px,2.3vw,36px);font-weight:500}
 @media(max-width:760px){.channel{margin:0;order:3}}
+
+/* The home page leads into the rankings with a short, scored list. */
+.leaders{background:#eae7dc;display:grid;grid-template-columns:1fr 1.1fr;gap:7vw;align-items:center;padding-block:6.5vw}
+.leaders h2{font-size:clamp(40px,4.9vw,92px);margin:2vw 0 1.6vw}
+.leaders ol{list-style:none;margin:0;padding:0}
+.leaders li{border-top:var(--rule)}
+.leaders li a{display:grid;grid-template-columns:3.2ch 1fr auto;gap:9px 12px;align-items:baseline;padding:15px 0 17px}
+.leaders .place{font:600 15px monospace;color:#57554c}
+.leaders .model{font:400 clamp(23px,2vw,38px)/1.1 'Times New Roman',serif;letter-spacing:-.03em}
+.leaders li b{font-size:clamp(18px,1.4vw,26px);font-variant-numeric:tabular-nums}
+.leaders .bar{grid-column:2/-1;height:8px;background:#d3cfbf;border-radius:4px;overflow:hidden}
+.leaders .bar span{display:block;height:100%;background:var(--red)}
+.leaders .us{border-top:2px solid #191915}
+.leaders .us .bar span{background:#191915}
+.leaders .note{font-size:15px;color:#57554c;margin:14px 0 0}
+@media(max-width:760px){
+ .leaders{display:block;padding-block:13vw}
+ .leaders h2{font-size:10.5vw;margin:5vw 0}
+ .leaders ol{margin-top:11vw}
+}
