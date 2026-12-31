@@ -148,7 +148,7 @@ export default function Home(){
  <p>A worker, a tenant and a shareholder may judge the same policy very differently. An open record lets each point out costs the others miss. Bring a model, a counterexample or a problem from your community.</p>
  <p>Join a public conversation about a model, or send a private proposal to the research team. You can participate without an account.</p>
  <div className="actions"><Proposal/><a className="line" href="/forum">Read discussions →</a><a className="line" href={discord}>Join Discord ↗</a></div>
- <p>Planned editions include YouTube tutorials, visual explainers on Instagram and a podcast with economists, workers and community organizers.</p>
+ <p>Our animated stories are out now. <a className="booklink" href={youtube} target="_blank" rel="noopener noreferrer">Watch them on YouTube ↗</a> Visual explainers on Instagram and a podcast with economists, workers and community organizers are planned.</p>
  </section><footer><Brand/><a href={youtube} target="_blank" rel="noopener noreferrer">YouTube ↗</a><a href="#top">Back to top ↑</a></footer>
  </main>
 }
