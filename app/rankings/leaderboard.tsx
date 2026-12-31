@@ -1,6 +1,46 @@
 'use client'
 import {useState} from 'react'
+import {createPortal} from 'react-dom'
 import {metrics} from './score'
+
+// The same public episodes appear in both tables, independent of sort order.
+const episodes:Record<string,string>={
+ 'us-capitalism':'yde6lEeKkLc',
+ 'nordic-welfare':'OwNK6Mbjsqg',
+ 'democratic-socialism':'ubu0Rk9cvhc',
+ 'star-trek':'XqpEIfiAWpY',
+ 'zero-marginal-cost':'kmggjfvkoo8',
+ 'singularity-utopia':'HeIk-l-HaDw',
+ 'half-tax-republic':'7N9sEY7rXO4'
+}
+
+export function Episode({slug,name}:{slug:string,name:string}){
+ const id=episodes[slug]
+ const [playing,setPlaying]=useState(false)
+ if(!id)return null
+ const label='Watch the YouTube video for '+name
+ return <>
+  <button type="button" aria-label={label} title={label} aria-haspopup="dialog" onClick={()=>setPlaying(true)}
+   style={{display:'inline-grid',placeItems:'center',flex:'none',width:36,minHeight:40,padding:0,verticalAlign:'middle'}}>
+   <svg aria-hidden="true" width="23" height="17" viewBox="0 0 24 18"><rect x="0" y="1" width="24" height="16" rx="4.5" fill="#f03"/><path d="M10 5.5L16 9l-6 3.5Z" fill="white"/></svg>
+  </button>
+  {/* Mount only on demand. Removing the iframe stops playback on close or Escape. */}
+  {playing&&createPortal(<dialog ref={openPlayer} aria-label={label} onClose={()=>setPlaying(false)}
+   onClick={e=>{if(e.target===e.currentTarget)e.currentTarget.close()}}
+   style={{width:'min(94vw,960px,calc((94dvh - 72px) * 16 / 9))',padding:0,border:0,borderRadius:14,background:'#f7f5ed',color:'#191915',overflow:'hidden'}}>
+   <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',gap:12,padding:'6px 8px 6px 18px'}}>
+    <strong>{name}</strong>
+    <button type="button" aria-label="Close video" style={{fontSize:28,textDecoration:'none',padding:0,width:44,height:44,flex:'none'}} onClick={e=>e.currentTarget.closest('dialog')?.close()}>×</button>
+   </div>
+   <iframe title={label} src={'https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&playsinline=1&rel=0'}
+    style={{display:'block',width:'100%',aspectRatio:'16 / 9',border:0,background:'black'}}
+    allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen referrerPolicy="strict-origin-when-cross-origin"/>
+  </dialog>,document.body)}
+ </>
+}
+
+// Use native modal focus and keep the player outside the sticky table headers.
+function openPlayer(node:HTMLDialogElement|null){if(node&&!node.open)node.showModal()}
 
 export type Row={slug:string,name:string,author:string,score:number,count:number,active:boolean,overall:number|null,cells:(number|null)[]}
 
@@ -74,7 +114,7 @@ export default function Leaderboard({rows,view,setView,metric,setMetric,loading,
    <table className={extras.length?'wide':undefined}><thead><tr><th scope="col">Rank</th><th scope="col">Model</th>{heading(-2,scored?label(metric):view?'Win rate':'Vote share')}{extras.map(i=>heading(i,label(i)))}{!extras.length&&<th scope="col" className="num">{view?'Matches':'Votes'}</th>}</tr></thead>
     <tbody>{shown.map(r=>{const n=r.active?rank(r):0;return <tr key={r.slug} className={r.slug===home?'us':undefined}>
      <td><span className={'rank'+(n&&n<4?' r'+n:'')}>{n||'—'}</span></td>
-     <th scope="row"><span className="who"><Mark kind={kindOf(r)}/><button onClick={()=>show(r.slug)} disabled={!r.active}>{r.name}</button></span></th>
+     <th scope="row"><span className="who"><Mark kind={kindOf(r)}/><button onClick={()=>show(r.slug)} disabled={!r.active}>{r.name}</button><Episode slug={r.slug} name={r.name}/></span></th>
      <td className="main">{r.active?<span className="meter"><b>{r.score.toFixed(1)}</b><Bar value={r.score}/></span>:'—'}</td>
      {extras.map(i=>{const v=cell(r,i);return <td key={i} className="extra">{v===null?'—':<span className="meter"><button aria-label={`${r.name}, ${label(i)}, ${v} out of 100. See why`} onClick={()=>open(r.slug,i)}>{v.toFixed(i<0||v%1?1:0)}</button><Bar value={v}/></span>}</td>})}
      {!extras.length&&<td className="extra">{r.count}</td>}
