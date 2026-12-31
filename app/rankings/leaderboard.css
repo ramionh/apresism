@@ -1,0 +1,94 @@
+/* Leaderboard: scores lead, explanations stay one tap away. */
+.board.ranking{margin-top:clamp(28px,3.4vw,56px)}
+.ranking .intro h1{font-size:clamp(40px,5vw,78px);margin:16px 0 14px;letter-spacing:-.05em}
+.ranking .intro p{max-width:70ch;margin:0 0 10px}
+.ranking .intro details,.ranking .intro details:last-of-type{border:0;margin:0}
+.ranking .intro summary{font:600 16px Arial;letter-spacing:normal;padding:8px 0;display:inline-flex;gap:10px;text-decoration:underline;text-underline-offset:4px}
+.ranking .account{margin:8px 0 0}
+.ranking section.lb{margin-top:22px}
+.lb button{text-decoration:none;font:inherit}
+.lb .chips,.lb .sources,.lb .filters>div{display:flex;flex-wrap:wrap;gap:8px}
+.lb .sources{gap:26px;border-bottom:var(--rule);margin-bottom:18px}
+.ranking .lb .sources button{border:0;border-bottom:3px solid transparent;border-radius:0;padding:12px 0;font-weight:600;font-size:16px;margin-bottom:-1px}
+.ranking .lb .sources button[aria-pressed=true]{background:none;color:#191915;border-color:var(--red)}
+.ranking .lb :is(.chips,.filters) button{padding:9px 15px;font-size:14px;font-weight:500}
+.lb .card{background:#fffdf7;border:1px solid #d5d1c3;border-radius:14px;margin-top:18px;padding:clamp(18px,2.4vw,38px)}
+.lb .cardHead{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.ranking .lb h2{font-size:clamp(25px,2.2vw,34px);letter-spacing:-.03em}
+.lb .cardHead button{font-size:14px;font-weight:600;white-space:nowrap}
+.ranking .lb .hint{font-size:15px;color:#57554c;margin:4px 0 0;max-width:90ch}
+.lb .picks{display:grid;grid-template-columns:repeat(3,1fr);margin:28px 0 38px}
+.lb .picks>div{padding:0 clamp(14px,2vw,32px);border-left:1px solid #d5d1c3;display:flex;flex-direction:column;align-items:start;gap:5px;font-size:15px;color:#57554c}
+.lb .picks>div:first-child{padding-left:0;border:0}
+.lb .tag{font:600 12px monospace;letter-spacing:.08em;text-transform:uppercase}
+.lb .picks button{font:400 clamp(24px,2.2vw,36px)/1.12 'Times New Roman',serif;letter-spacing:-.03em;color:#191915;text-align:left;padding:4px 0}
+.lb .picks b{color:#191915}
+/* The axis starts at zero, so bar heights are proportional to scores. */
+.lb .chart{position:relative;display:flex;gap:clamp(6px,1vw,18px);padding:22px 0 0 34px;margin-bottom:34px}
+.lb .grid{position:absolute;left:0;right:0;top:22px;height:230px}
+.lb .grid span{position:absolute;left:0;right:0;border-bottom:1px solid #e4e0d3;font-size:12px;line-height:15px;color:#6a675c}
+.lb .grid span:last-child{border-color:#191915}
+.lb .chart button{position:relative;flex:1;min-width:0;padding:0;display:flex;flex-direction:column;font-size:13px;line-height:1.25}
+.lb .plot{height:230px;display:flex;align-items:end;justify-content:center;width:100%}
+.lb .column{position:relative;width:min(48px,72%);background:var(--red);border-radius:4px 4px 0 0;transition:height .35s}
+.lb .us .column,.lb tr.us .main .track>span{background:#191915}
+.lb .column b{position:absolute;bottom:calc(100% + 5px);left:50%;transform:translateX(-50%);color:#191915;background:#fffdf7;padding:0 3px;font-variant-numeric:tabular-nums}
+.lb .name{display:flex;flex-direction:column;align-items:center;gap:7px;padding-top:11px;text-align:center;width:100%;overflow-wrap:break-word;color:#191915}
+.lb .tip{display:none;position:absolute;z-index:3;bottom:calc(100% - 200px);left:50%;transform:translateX(-50%);width:max-content;max-width:210px;background:#191915;color:#fff;padding:9px 12px;border-radius:6px;text-align:left;pointer-events:none}
+.lb .chart button:is(:hover,:focus-visible) .tip{display:block}
+.lb .chart button:last-child .tip{left:auto;right:0;transform:none}
+.lb .chart button:hover .column{filter:brightness(.88)}
+/* Shape identifies the type of model without relying on color. */
+.lb .mark{flex:none;display:inline-block;width:11px;height:11px;background:#57554c}
+.lb .k1{border-radius:50%}
+.lb .k3{clip-path:polygon(50% 0,100% 100%,0 100%)}
+.lb .k4{clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+.lb .filters{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:12px}
+.lb .filters button{display:flex;align-items:center;gap:8px}
+.lb [aria-pressed=true] .mark{background:#fff}
+.lb .filters input{width:min(240px,100%);margin:0;padding:10px 14px;font:15px Arial;border:1px solid #a59f90;border-radius:25px;background:#fff;color:inherit;cursor:text}
+.ranking .lb table{font-size:15px;table-layout:fixed}
+.ranking .lb :is(td,th){width:auto;padding:0 12px 0 0;height:46px;text-align:left;border-bottom:1px solid #e4e0d3}
+.ranking .lb thead th{font:600 12px monospace;letter-spacing:.05em;text-transform:uppercase;border-bottom:1.5px solid #191915}
+.ranking .lb thead button{font:inherit;letter-spacing:inherit;text-transform:inherit;text-align:left}
+.ranking .lb thead th:first-child{width:62px}
+.ranking .lb thead th:nth-child(2){width:36%}
+.ranking .lb tbody th{font-weight:500}
+.lb .who{display:flex;align-items:center;gap:11px}
+.ranking .lb .who button{text-align:left;padding:8px 0;opacity:1;cursor:pointer}
+.ranking .lb .who button:disabled{cursor:default}
+.lb .who button:not(:disabled):hover,.lb .extra button:hover{text-decoration:underline}
+.lb .rank{display:inline-grid;place-items:center;min-width:28px;height:28px;border-radius:6px;font-weight:600}
+.lb .r1{background:var(--red);color:#191915}
+.lb .r2{background:#f7a487}
+.lb .r3{background:#fbd3c4}
+.lb .meter{display:flex;align-items:center;gap:12px}
+.lb .meter>:first-child{min-width:42px;padding:8px 0;text-align:left}
+.lb .track{flex:1;height:9px;background:#ece8db;border-radius:2px}
+.lb .track>span{display:block;height:100%;background:var(--red);border-radius:2px 4px 4px 2px;transition:width .35s}
+.lb .extra .track>span{background:#a39f90}
+.lb tbody tr:hover{background:#f4f0e3}
+.lb tr.us{background:#f1ecdc}
+.lb .more{display:block;width:100%;border:1px solid #a59f90;border-radius:8px;padding:13px;margin-top:18px;font-weight:600}
+.ranking .lb .none{padding:26px 0;color:#57554c}
+.ranking .ballot h2{margin-bottom:12px}
+@media(max-width:760px){
+ .lb .sources{gap:20px;flex-wrap:nowrap;overflow:auto hidden}
+ .lb :is(.sources,.chips){scrollbar-width:none}
+ .ranking .lb .sources button{margin-bottom:0}
+ .lb .sources button{white-space:nowrap}
+ .lb .chips{flex-wrap:nowrap;overflow-x:auto;margin-right:-3vw;padding-bottom:4px}
+ .lb .chips button{white-space:nowrap;flex:none}
+ .lb .picks{grid-template-columns:1fr;gap:18px;margin:22px 0 28px}
+ .lb .picks>div{padding:0;border:0}
+ /* The table bars carry the same scores, so phones skip the wide chart. */
+ .lb .chart{display:none}
+ .lb .filters input{width:100%;font-size:16px}
+ .ranking .lb .wide :is(th,td):nth-child(n+4){display:none}
+ .ranking .lb thead th:first-child{width:44px}
+ .ranking .lb thead th:nth-child(2){width:auto}
+ .ranking .lb thead th:nth-child(3){width:36%}
+ .ranking .lb thead th:nth-child(4){width:70px}
+ .lb .meter{gap:7px}
+ .lb .meter>:first-child{min-width:34px}
+}

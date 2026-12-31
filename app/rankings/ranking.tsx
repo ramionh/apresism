@@ -2,6 +2,7 @@
 import {useEffect,useState,useRef} from 'react'
 import {board,login,vote} from './actions'
 import {topics} from '../library'
+import Leaderboard from './leaderboard'
 import {reasons,examples,metrics,pairKey,points,mean} from './score'
 
 // Share the reference styling across the comparison and ranking tables.
@@ -79,13 +80,16 @@ export default function Ranking(){
   const sample=examples[t.slug][0]
   const number=view===3?points(metric<0?mean(sample):sample[metric]):!row?0:view===0?row.share:view===1?row.winRate:metric<0?row.total:row.scores[metric]
   const count=!row?0:view===0?row.votes:view===1?row.games:metric<0?row.cards:row.counts[metric]
-  return {...t,score:Math.round(number*10)/10,count,active:view===3||count>0}
+  // Round the supporting columns the same way as the ranked score.
+  const round=(n:number)=>Math.round(n*10)/10
+  const cells=metrics.map((_,i)=>view===3?points(sample[i]):row?.counts[i]?round(row.scores[i]):null)
+  const overall=view===3?round(points(mean(sample))):row?.cards?round(row.total):null
+  return {...t,cells,overall,score:Math.round(number*10)/10,count,active:view===3||count>0}
  }).sort((x,y)=>Number(y.active)-Number(x.active)||y.score-x.score||y.count-x.count||x.name.localeCompare(y.name))
  return <>
  <div className="row account">{data?.name?<><b>Signed in as {data.name}</b><button disabled={busy} onClick={()=>{const f=new FormData();f.set('mode','logout');authenticate(f)}}>Sign out</button></>:<><button onClick={()=>signIn()}>Sign in</button><button onClick={()=>signIn(true)}>Create account</button></>}</div>
- <div className="views">{views.map((v,i)=><button key={v} disabled={busy} aria-pressed={view===i} onClick={()=>{setView(i);setNote('');setMetric(-1)}}>{v}</button>)}</div>
- {view>=2&&<Comparison pinned={pinned} setPinned={setPinned} explain={explain} data={data} community={view===2} inspect={(slug,community)=>{select(slug);setView(community?2:3);setMetric(-1);requestAnimationFrame(()=>panel.current?.scrollIntoView())}}/>}
- <section id="scorecard" ref={panel} className="ballot"><small>{view===3?'Illustration only · No votes':views[view]}</small><p>{descriptions[view]}</p>
+ <Leaderboard rows={rows} view={view} metric={metric} setMetric={setMetric} loading={!data&&!note} busy={busy} open={explain} refresh={()=>{setNote('');refresh()}} setView={v=>{setView(v);setNote('');setMetric(-1)}}/>
+ <section id="scorecard" ref={panel} className="ballot"><small>{view===3?'Illustration only · No votes':views[view]}</small><h2>{view===3?'Read a scorecard':'Cast your vote'}</h2><p>{descriptions[view]}</p>
  <div className={view===1?'duel':''}><div><label>{view===1?'Model A':'Model'}<select value={a} disabled={busy} onChange={e=>select(e.target.value)}>{options()}</select></label>
  {view!==2&&summary(a)}
  {view===1&&<button className="solid" disabled={busy} onClick={()=>cast(a)}>Choose A</button>}</div>
@@ -97,13 +101,9 @@ export default function Ranking(){
  {view===3?<button className="reason" aria-haspopup="dialog" onClick={()=>explain(a,i)}>{examples[a][0][i]} / 5</button>:<div className="scale">{[1,2,3,4,5].map(n=><button key={n} disabled={busy} aria-label={key+' '+n} aria-pressed={values[i]===n} onClick={()=>setValues(values.map((v,j)=>i===j?n:v))}>{n}</button>)}</div>}</div></fieldset>)}
  {view===2&&<button disabled={busy||values.includes(0)} className="solid" onClick={()=>cast()}>{values.includes(0)?'Rate all eleven criteria':'Submit score · '+points(mean(values)).toFixed(1)+' / 100'}</button>}
  {view===3&&<p><button className="reason" aria-haspopup="dialog" onClick={()=>explain(a,-1)}>{points(mean(examples[a][0])).toFixed(1)} / 100</button> · {examples[a][1]}</p>}
- {view>=2&&<p><a className="line" href="#compare">Back to comparison ↑</a></p>}
+ {view>=2&&<p><a className="line" href="#compare">Compare every criterion ↓</a></p>}
  <div role="status">{busy?'Saving…':note}</div></section>
- <div className="row resultsTitle"><h2>{view===3?'Illustrative ranking':'Community ranking'}</h2><button disabled={busy} onClick={()=>{setNote('');refresh()}}>Refresh ↻</button></div>
- {view>=2&&<label>Rank by<select value={metric} onChange={e=>setMetric(Number(e.target.value))}><option value="-1">Overall score</option>{metrics.map(([m],i)=><option key={m} value={i}>{m}</option>)}</select></label>}
- <p>{view===3?'AI illustration only. Select a name to inspect its scorecard.':!data?'Loading results…':!rows.some(r=>r.active)?'No votes in this category yet. Unranked models appear alphabetically.':'Small samples can change quickly. Models without votes in this category are unranked.'}</p>
- <table><thead><tr><th>Rank</th><th>Model</th><th>{view<2?'Share / %':'Score / 100'}</th>{view!==3&&<th>{['Votes','Matches','Ratings'][view]}</th>}</tr></thead>
- <tbody>{rows.map(r=><tr key={r.slug} style={r.slug===pinned?benchmark:undefined}><td>{r.active?rows.findIndex(o=>o.score===r.score)+1:'—'}</td><td><button disabled={busy} onClick={()=>{select(r.slug);panel.current?.scrollIntoView()}}>{r.name}</button></td><td>{!r.active?'—':<button className="reason" aria-haspopup="dialog" onClick={()=>explain(r.slug,metric)}>{r.score.toFixed(1)}</button>}</td>{view!==3&&<td>{r.count}</td>}</tr>)}</tbody></table>
+ {view>=2&&<Comparison pinned={pinned} setPinned={setPinned} explain={explain} data={data} community={view===2} inspect={(slug,community)=>{select(slug);setView(community?2:3);setMetric(-1);requestAnimationFrame(()=>panel.current?.scrollIntoView())}}/>}
  {detail&&<ScoreDetail {...detail} view={view} data={data} show={explain} dismiss={()=>setDetail(null)}/>}
  <dialog ref={dialog} aria-labelledby="access" onCancel={e=>{if(busy)e.preventDefault()}}>
  <button className="close" aria-label="Close" disabled={busy} onClick={()=>dialog.current?.close()}>×</button>
@@ -163,7 +163,7 @@ function Comparison({pinned,setPinned,data,community,inspect,explain}:{pinned:st
  const equal={backgroundColor:'#efeee8',color:'#393934'}
  return <section id="compare">
   <div className="row"><h2>Compare {entries.length} models after AI displacement</h2>
-  <a className="line" href="#scorecard">{community?"Rate a model ↓":"View a scorecard ↓"}</a></div>
+  <a className="line" href="#scorecard">{community?"Rate a model ↑":"View a scorecard ↑"}</a></div>
   <p>{community?(!data?'Loading ratings…':'Only ratings submitted for this scenario count. A dash means nobody has rated that criterion yet.'):'Illustrative AI judgments about post-scarcity outcomes, separate from community votes.'} Scores run from 0 to 100. Overall is the equally weighted mean of available metrics.</p>
   <details><summary>How the {metrics.length} metrics work</summary><p>Ratings of 1 through 5 correspond to 0, 25, 50, 75 and 100 points. Use 1 if a model fails the test after wage loss, 3 if it works only under additional conditions and 5 if it holds up broadly. For cross-border flows, score openness directly. Earlier general votes are stored separately.</p>{metrics.map(([label,q])=><p key={label}><b>{label}</b> · {q}</p>)}</details>
   <label style={{display:'block',maxWidth:480}}>Pin a model for comparison
