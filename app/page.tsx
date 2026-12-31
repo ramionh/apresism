@@ -72,7 +72,7 @@ const leaders=standings.filter((s,i)=>i<5||s.topic.slug==='us-capitalism')
 function Brand(){return <a className="brand" href="#top"><img src="/icon.svg" width="35" height="35" alt=""/>America After AI</a>}
 export default function Home(){
  return <main id="top"><Reveal/><JsonLd data={[publisher,{'@type':'WebSite','@id':site+'/#website',name:'America After AI',url:site,publisher:{'@id':publisher['@id']}}]}/>
- <header><Brand/><nav><a href="#mission">Mission</a><a href="#thesis">The thesis</a><a href="#models">Models</a><a href="/rankings">Rankings</a><a href={youtube} target="_blank" rel="noopener noreferrer">YouTube ↗</a></nav><a className="outline" href="/forum">Open forum <span>↗</span></a></header>
+ <header><Brand/><nav><a href="#mission">Mission</a><a href="#thesis">The thesis</a><a href="#models">Models</a><a href="/forum">Open forum</a><a href={youtube} target="_blank" rel="noopener noreferrer">YouTube ↗</a></nav><a className="outline" href="/rankings">Rankings <span>↗</span></a></header>
  <section className="hero">
  <div className="art"><img fetchPriority="high" src="/commons.webp" alt="A classical marble head rising from a city of factories against a vermilion sun"/></div>
  <div className="copy">
