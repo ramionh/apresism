@@ -72,7 +72,7 @@ const leaders=standings.filter((s,i)=>i<5||s.topic.slug==='us-capitalism')
 function Brand(){return <a className="brand" href="#top"><img src="/icon.svg" width="35" height="35" alt=""/>America After AI</a>}
 export default function Home(){
  return <><Reveal/><JsonLd data={[publisher,{'@type':'WebSite','@id':site+'/#website',name:'America After AI',url:site,publisher:{'@id':publisher['@id']}}]}/>
- <header id="top"><Brand/><nav aria-label="Main"><a href="#mission">Mission</a><a href="#thesis">The thesis</a><a href="#models">Models</a><a href="/rankings">Rankings</a><a href={youtube} target="_blank" rel="noopener noreferrer">YouTube ↗</a></nav><a className="outline" href="/forum">Open forum <span>→</span></a></header>
+ <header id="top"><Brand/><nav aria-label="Main"><a href="#mission">Mission</a><a href="#thesis">The thesis</a><a href="#models">Models</a><a href="/forum">Open forum</a><a href={youtube} target="_blank" rel="noopener noreferrer">YouTube ↗</a></nav><a className="outline" href="/rankings">Rankings <span>→</span></a></header>
  <main id="main">
  <section className="hero">
  <div className="art"><picture><source media="(max-width:760px)" srcSet="/commons-1200.webp"/><img fetchPriority="high" src="/commons.webp" width="2200" height="1238" alt="A classical marble head rising from a city of factories against a vermilion sun"/></picture></div>

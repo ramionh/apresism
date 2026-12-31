@@ -293,7 +293,7 @@ header nav a,footer>a:not(.brand){padding:12px 0}
  header .brand{font-size:clamp(16px,5.1vw,26px);gap:7px}
  header .outline{padding:13px 12px;gap:6px;font-size:13px;white-space:nowrap}
  header .outline span{font-size:1em}
- header nav,header .channel{order:3;width:100%;margin:0;justify-content:space-between;flex-wrap:nowrap;white-space:nowrap;gap:0 8px;font-size:clamp(12.5px,3.75vw,15px)}
+ header nav,header .channel{order:3;width:100%;margin:0;justify-content:space-between;flex-wrap:nowrap;white-space:nowrap;gap:0 6px;font-size:clamp(11.5px,3.55vw,15px)}
  header .channel{justify-content:flex-start;gap:0 28px}
  header nav a,footer>a:not(.brand){padding:14px 0}
  .jumps{gap:0 24px}
