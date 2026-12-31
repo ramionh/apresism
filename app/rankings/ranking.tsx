@@ -73,7 +73,7 @@ export default function Ranking(){
  // One dialog serves both tables and the individual scorecard.
  const [detail,setDetail]=useState<{slug:string,index:number}|null>(null)
  const explain=(slug:string,index:number)=>setDetail({slug,index})
- const summary=(slug:string)=><><p>{find(slug).parts[0]}</p><a className="line" href={'/#'+slug}>Review & sources ↗</a></>
+ const summary=(slug:string)=><><p>{find(slug).parts[0]}</p><a className="line" href={'/models/'+slug}>Review & sources →</a></>
  // Round before ranking so equal displayed scores receive the same position.
  const rows=topics.map(t=>{
   const row=data?.rows.find(r=>r.slug===t.slug)
@@ -235,6 +235,6 @@ function ScoreDetail({slug,index,view,data,show,dismiss}:{slug:string,index:numb
   <h4>Model references</h4>
   <p>These sources describe the model or its context. The score reflects {illustrative?'an AI assessment of prolonged wage loss':'community choices about prolonged wage loss'}.</p>
   {topic.refs.map(([label,url,note])=><p key={url}><a href={url} target="_blank" rel="noopener noreferrer">{label} ↗</a><br/>{note}</p>)}
-  <a className="line" href={'/#'+slug}>Read the full model review →</a>
+  <a className="line" href={'/models/'+slug}>Read the full model review →</a>
  </dialog>
 }

@@ -1,8 +1,10 @@
 import Ranking from './ranking'
 import {youtube} from '../library'
 import './leaderboard.css'
+import {Answers} from './answers'
+import {page} from '../seo'
 // Keep the public shell static. Personal data loads only through authenticated server actions.
-export const metadata={title:'Post Scarcity Economy rankings · America After AI',alternates:{canonical:'https://americaafterai.com/rankings'}}
+export const metadata=page('/rankings','Economic Models Ranked for Life After AI','Which economy works when AI takes the jobs? See how US capitalism, the Nordic model, basic income and others score on eleven tests.')
 export default function Page(){
  return <><header><a className="brand" href="/"><img src="/icon.svg" alt="" width="32"/>America After AI</a><a className="channel" href={youtube} target="_blank" rel="noopener noreferrer">YouTube ↗</a><a className="outline" href="/forum">Open forum →</a></header>
  <main className="board ranking"><div className="intro"><small><i/> The rankings · Post-scarcity economy</small><h1>Which economy works after AI?</h1>
@@ -13,5 +15,5 @@ export default function Page(){
  <p>Assume wages and payroll tax revenue fall for years, while land, energy and hands-on care remain scarce.</p>
  <p>These rankings explore that hypothetical future. For existing economies, we ask how their institutions would handle the shock. For individual policies, we ask what each could contribute under the same conditions.</p>
  </details></div>
- <Ranking/></main><footer><a href="/#models">← Model library</a><a href={youtube} target="_blank" rel="noopener noreferrer">YouTube ↗</a><a href="/forum">Discussions →</a></footer></>
+ <Ranking/><Answers/></main><footer><a href="/#models">← Model library</a><a href={youtube} target="_blank" rel="noopener noreferrer">YouTube ↗</a><a href="/forum">Discussions →</a></footer></>
 }

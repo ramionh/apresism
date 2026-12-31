@@ -8,6 +8,8 @@ if(!existsSync('public/commons.webp')){
  if(!response.ok) throw Error('Illustration unavailable')
  await sharp(Buffer.from(await response.arrayBuffer())).resize(2200).webp({quality:86}).toFile('public/commons.webp')
 }
+// Social previews need a widely supported format at a standard size.
+await sharp('public/commons.webp').resize(1200,630,{fit:'cover',position:'right'}).jpeg({quality:84}).toFile('public/share.jpg')
 // Explicitly list publication files. Never bundle credentials, caches or local environment files.
-const files=['next.config.ts','public/half-tax-2.html','package.json','prepare.mts','tsconfig.json','public/commons.webp','app/global.d.ts','app/layout.tsx','app/page.tsx','app/lab.tsx','app/models.ts','app/style.css','app/icon.svg','app/submit.ts','app/proposal.tsx','app/library.ts','app/forum/layout.tsx','app/forum/page.tsx','app/forum/[slug]/page.tsx','app/forum/actions.ts','app/forum/discussion.tsx','app/reveal.tsx','app/rankings/page.tsx','app/rankings/score.ts','app/rankings/actions.ts','app/rankings/ranking.tsx']
+const files=['next.config.ts','public/half-tax-2.html','package.json','prepare.mts','tsconfig.json','public/commons.webp','app/global.d.ts','app/layout.tsx','app/page.tsx','app/lab.tsx','app/models.ts','app/style.css','app/icon.svg','app/submit.ts','app/proposal.tsx','app/library.ts','app/forum/layout.tsx','app/forum/page.tsx','app/forum/[slug]/page.tsx','app/forum/actions.ts','app/forum/discussion.tsx','app/reveal.tsx','app/rankings/page.tsx','app/rankings/score.ts','app/rankings/actions.ts','app/rankings/ranking.tsx','app/rankings/leaderboard.tsx','app/rankings/leaderboard.css','app/rankings/answers.tsx','app/models/models.css','app/models/[slug]/page.tsx','app/seo.tsx','app/robots.ts','app/sitemap.ts','app/llms.txt/route.ts']
 writeFileSync('public/america-after-ai-source.zip',zipSync(Object.fromEntries(files.map(path=>[path,readFileSync(path)]))))

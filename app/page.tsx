@@ -2,6 +2,7 @@ import {Reveal} from './reveal'
 import {Lab} from './lab'
 import {topics,discord,youtube,comparisons,singularities,thriving} from './library'
 import {Proposal} from './proposal'
+import {JsonLd,partLabels,publisher,site} from './seo'
 // Render the full brief on the server and keep the voting payload small.
 const brief=[
   [
@@ -68,13 +69,13 @@ const brief=[
 const mission='If machines can do the work, who gets to live well? We believe everyone deserves a voice in deciding who owns the technology and how we share what it produces.'
 function Brand(){return <a className="brand" href="#top"><img src="/icon.svg" width="35" height="35" alt=""/>America After AI</a>}
 export default function Home(){
- return <main id="top"><Reveal/>
+ return <main id="top"><Reveal/><JsonLd data={[publisher,{'@type':'WebSite','@id':site+'/#website',name:'America After AI',url:site,publisher:{'@id':publisher['@id']}}]}/>
  <header><Brand/><nav><a href="#mission">Mission</a><a href="#thesis">The thesis</a><a href="#models">Models</a><a href="#research">Research</a><a href="/rankings">Rankings</a><a href={youtube} target="_blank" rel="noopener noreferrer">YouTube ↗</a></nav><a className="outline" href="/forum">Open forum <span>↗</span></a></header>
  <section className="hero">
  <div className="art"><img fetchPriority="high" src="/commons.webp" alt="A classical marble head rising from a city of factories against a vermilion sun"/></div>
  <div className="copy">
  <small><i/> Independent nonprofit think tank</small>
- <h1><span>What comes</span><span>after</span><span><em>capitalism?</em></span></h1>
+ <h1><span>What comes </span><span>after </span><span><em>capitalism?</em></span></h1>
  <p>America After AI studies how we could share wealth, power and purpose when AI can do most of the work.</p>
  <div className="actions"><a className="solid" href="#thesis">Read the thesis <span>↓</span></a><a className="line" href="#models">Explore models ↗</a></div>
  </div></section>
@@ -118,13 +119,13 @@ export default function Home(){
  <h3 id="systems">Economic systems and case studies</h3>
  <p>Use these comparisons to test a proposal against an existing economy or a political theory. Each case highlights one institutional choice.</p>
  <p className="jumps" style={{display:'flex',flexWrap:'wrap',gap:'0.6rem 1.2rem'}}>{comparisons.map(c=><a key={c.slug} href={'#'+c.slug}>{c.name} ↓</a>)}</p>
- {topics.map(({name,question,parts,author,refs,slug},i)=><details key={name} id={slug}><summary><small>{String(i+1).padStart(2,'0')}</small><span>{name}{author&&<small className="by">{author}</small>}</span></summary><div className="inside"><h3>{question}</h3>{parts.map((part,j)=><p key={j}><b>{(slug.startsWith('singularity-')?['What AI wants','Monday in Atlanta','Who gets what','Who decides']:[author?'Source summary':'Mechanism','Potential benefit','Failure mode','Proposed test'])[j]}</b>{part}</p>)}</div>
+ {topics.map(({name,question,parts,author,refs,slug},i)=><details key={name} id={slug}><summary><small>{String(i+1).padStart(2,'0')}</small><span>{name}{author&&<small className="by">{author}</small>}</span></summary><div className="inside"><h3>{question}</h3>{parts.map((part,j)=><p key={j}><b>{partLabels(topics[i])[j]}</b>{part}</p>)}</div>
  {slug==='common-freedom'&&<article style={{maxWidth:'68ch',margin:'2rem auto 4rem',lineHeight:1.55}}>
   <small>America After AI research proposal / Full plan</small>
   {brief.map(([title,...paragraphs])=><div key={title}><h3>{title}</h3>{paragraphs.map(p=><p key={p}>{p}</p>)}</div>)}
   <a className="line" href="/rankings">Compare all eleven ratings →</a>
  </article>}
- <div className="refs"><small>References</small>{refs.map(([title,url,note])=><p key={url}><a href={url} target="_blank" rel="noopener noreferrer">{title} ↗</a>{note}</p>)}<a className="line" href={"/forum/"+slug}>Discuss this model →</a></div></details>)}
+ <div className="refs"><small>References</small>{refs.map(([title,url,note])=><p key={url}><a href={url} target="_blank" rel="noopener noreferrer">{title} ↗</a>{note}</p>)}<a className="line" href={"/models/"+slug}>Scores and reasoning →</a> &nbsp; <a className="line" href={"/forum/"+slug}>Discuss this model →</a></div></details>)}
  </section>
  <section id="research" className="paper">
  <small><i/> 03 &nbsp; / &nbsp; Research notes</small><h2>How we test a proposal.</h2>

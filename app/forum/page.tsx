@@ -1,5 +1,6 @@
+import {page} from '../seo'
 import {topics,category} from '../library'
-export const metadata={title:'Open forum · America After AI',alternates:{canonical:'https://americaafterai.com/forum'}}
+export const metadata=page('/forum','Open Forum on Economics After AI · America After AI','Join public discussions about work, ownership and income after AI. Pick an economic model and bring a source, an objection or an example.')
 // Each question identifies an ongoing public discussion, even before its first post.
 export default function Forum(){
  return <main className="board"><small><i/> America After AI / Open forum</small>
