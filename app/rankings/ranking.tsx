@@ -87,7 +87,7 @@ export default function Ranking(){
   return {...t,cells,overall,score:Math.round(number*10)/10,count,active:view===3||count>0}
  }).sort((x,y)=>Number(y.active)-Number(x.active)||y.score-x.score||y.count-x.count||x.name.localeCompare(y.name))
  return <>
- <div className="row account">{data?.name?<><b>Signed in as {data.name}</b><button disabled={busy} onClick={()=>{const f=new FormData();f.set('mode','logout');authenticate(f)}}>Sign out</button></>:<><button onClick={()=>signIn()}>Sign in</button><button onClick={()=>signIn(true)}>Create account</button></>}</div>
+ <div className="row account">{data?.name?<><b>Signed in as {data.name}</b><button disabled={busy} onClick={()=>{const f=new FormData();f.set('mode','logout');authenticate(f)}}>Sign out</button></>:<><button onClick={()=>signIn()}>Sign in</button><button onClick={()=>signIn(true)}>Create account to vote</button><span>Reading and commenting don’t need an account.</span></>}</div>
  <Leaderboard rows={rows} view={view} metric={metric} setMetric={setMetric} loading={!data&&!note} busy={busy} open={explain} refresh={()=>{setNote('');refresh()}} setView={v=>{setView(v);setNote('');setMetric(-1)}}/>
  <section id="scorecard" ref={panel} className="ballot"><small>{view===3?'Illustration only · No votes':views[view]}</small><h2>{view===3?'Read a scorecard':'Cast your vote'}</h2><p>{descriptions[view]}</p>
  <div className={view===1?'duel':''}><div><label>{view===1?'Model A':'Model'}<select value={a} disabled={busy} onChange={e=>select(e.target.value)}>{options()}</select></label>
