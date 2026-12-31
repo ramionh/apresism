@@ -1,6 +1,6 @@
 import {Reveal} from './reveal'
 import {Lab} from './lab'
-import {topics,discord,comparisons,singularities,thriving} from './library'
+import {topics,discord,youtube,comparisons,singularities,thriving} from './library'
 import {Proposal} from './proposal'
 // Render the full brief on the server and keep the voting payload small.
 const brief=[
@@ -69,7 +69,7 @@ const mission='If machines can do the work, who gets to live well? We believe ev
 function Brand(){return <a className="brand" href="#top"><img src="/icon.svg" width="35" height="35" alt=""/>America After AI</a>}
 export default function Home(){
  return <main id="top"><Reveal/>
- <header><Brand/><nav><a href="#mission">Mission</a><a href="#thesis">The thesis</a><a href="#models">Models</a><a href="#research">Research</a><a href="/rankings">Rankings</a></nav><a className="outline" href="/forum">Open forum <span>↗</span></a></header>
+ <header><Brand/><nav><a href="#mission">Mission</a><a href="#thesis">The thesis</a><a href="#models">Models</a><a href="#research">Research</a><a href="/rankings">Rankings</a><a href={youtube} target="_blank" rel="noopener noreferrer">YouTube ↗</a></nav><a className="outline" href="/forum">Open forum <span>↗</span></a></header>
  <section className="hero">
  <div className="art"><img fetchPriority="high" src="/commons.webp" alt="A classical marble head rising from a city of factories against a vermilion sun"/></div>
  <div className="copy">
@@ -149,6 +149,6 @@ export default function Home(){
  <p>Join a public conversation about a model, or send a private proposal to the research team. You can participate without an account.</p>
  <div className="actions"><Proposal/><a className="line" href="/forum">Read discussions →</a><a className="line" href={discord}>Join Discord ↗</a></div>
  <p>Planned editions include YouTube tutorials, visual explainers on Instagram and a podcast with economists, workers and community organizers.</p>
- </section><footer><Brand/><a href="#top">Back to top ↑</a></footer>
+ </section><footer><Brand/><a href={youtube} target="_blank" rel="noopener noreferrer">YouTube ↗</a><a href="#top">Back to top ↑</a></footer>
  </main>
 }

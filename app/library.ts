@@ -49,6 +49,7 @@ topics[7].refs.push(['Paul Mason · The end of capitalism has begun','https://ww
 topics[8].refs.push(['Kate Raworth · The Doughnut','https://www.kateraworth.com/doughnut/','The author explains the social foundation and ecological ceiling.'])
 topics[10].refs.push(['Yanis Varoufakis · The economic model of Another Now','https://www.yanisvaroufakis.eu/2021/12/27/the-economic-model-of-another-now-by-after-the-oligarchy-video-plus-interview/','An interview on how firms and finance operate in the novel.'])
 topics[11].refs.push(['Elinor Ostrom · Nobel lecture','https://www.nobelprize.org/prizes/economic-sciences/2009/ostrom/lecture/','Ostrom explains how different institutions can govern resources together.'])
+export const youtube='https://www.youtube.com/@americaafterai'
 export const discord='https://discord.gg/ZZDZmZ83b'
 
 // Preserve the original twelve identifiers so existing votes and threads remain valid.
