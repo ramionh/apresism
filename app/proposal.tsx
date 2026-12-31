@@ -10,7 +10,6 @@ export function Proposal(){
  <button type="button" className="solid" onClick={()=>dialog.current?.showModal()}>Propose a model <span aria-hidden="true">+</span></button>
  <dialog ref={dialog} aria-labelledby="proposal-title" onClose={()=>{setSent(false);setError('')}} onCancel={e=>{if(busy)e.preventDefault()}}>
  <button className="close" aria-label="Close form" disabled={busy} onClick={()=>dialog.current?.close()}>×</button>
- <small><i/> Open forum</small>
  <h3 id="proposal-title">{sent?'Proposal received':'Propose a model'}</h3>
  {sent?<div role="status"><p>Thank you. Your proposal has been saved privately for the America After AI team to review.</p><button className="solid" onClick={()=>dialog.current?.close()}>Done</button></div>:
  <form onSubmit={async e=>{

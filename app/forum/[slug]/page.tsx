@@ -13,7 +13,7 @@ export default async function Topic({params}:Props){
  const {slug}=await params
  const topic=topics.find(t=>t.slug===slug)
  if(!topic)notFound()
- return <main className="board thread"><a className="line" href="/forum">← All discussions</a>
+ return <main id="main" className="board thread"><a className="line" href="/forum">← All discussions</a>
  <small><i/>{topic.name}</small><h1>{topic.question}</h1>
  <p>{topic.parts[0]}</p>
  <a className="line" href={'/models/'+slug}>Read the full review and sources →</a>

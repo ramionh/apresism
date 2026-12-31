@@ -10,7 +10,7 @@ export default function Discussion({slug}:{slug:string}){
  async function refresh(){
   setBusy(true);setNote('')
   try{setPosts(await loadThread(slug))}
-  catch{setNote('Comments could not be loaded. Please refresh.')}
+  catch{setNote('Comments could not be loaded, so publishing is paused. Select Refresh to try again.')}
   finally{setBusy(false)}
  }
  useEffect(()=>{void refresh()},[slug])

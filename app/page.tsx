@@ -71,10 +71,11 @@ const mission='If machines can do the work, who gets to live well? We believe ev
 const leaders=standings.filter((s,i)=>i<5||s.topic.slug==='us-capitalism')
 function Brand(){return <a className="brand" href="#top"><img src="/icon.svg" width="35" height="35" alt=""/>America After AI</a>}
 export default function Home(){
- return <main id="top"><Reveal/><JsonLd data={[publisher,{'@type':'WebSite','@id':site+'/#website',name:'America After AI',url:site,publisher:{'@id':publisher['@id']}}]}/>
- <header><Brand/><nav><a href="#mission">Mission</a><a href="#thesis">The thesis</a><a href="#models">Models</a><a href="/rankings">Rankings</a><a href={youtube} target="_blank" rel="noopener noreferrer">YouTube ↗</a></nav><a className="outline" href="/forum">Open forum <span>↗</span></a></header>
+ return <><Reveal/><JsonLd data={[publisher,{'@type':'WebSite','@id':site+'/#website',name:'America After AI',url:site,publisher:{'@id':publisher['@id']}}]}/>
+ <header id="top"><Brand/><nav aria-label="Main"><a href="#mission">Mission</a><a href="#thesis">The thesis</a><a href="#models">Models</a><a href="/rankings">Rankings</a><a href={youtube} target="_blank" rel="noopener noreferrer">YouTube ↗</a></nav><a className="outline" href="/forum">Open forum <span>→</span></a></header>
+ <main id="main">
  <section className="hero">
- <div className="art"><img fetchPriority="high" src="/commons.webp" alt="A classical marble head rising from a city of factories against a vermilion sun"/></div>
+ <div className="art"><picture><source media="(max-width:760px)" srcSet="/commons-1200.webp"/><img fetchPriority="high" src="/commons.webp" width="2200" height="1238" alt="A classical marble head rising from a city of factories against a vermilion sun"/></picture></div>
  <div className="copy">
  <small><i/> Independent nonprofit think tank</small>
  <h1><span>What comes </span><span>after </span><span><em>capitalism?</em></span></h1>
@@ -83,23 +84,20 @@ export default function Home(){
  </div></section>
  <section id="rankings" className="paper leaders">
  <div>
- <small><i/> The rankings</small>
  <h2>Which economy works after AI?</h2>
  <p>We scored every model from 0 to 100 on fairness, resilience, democratic voice and eight other tests. See what leads, where US capitalism lands and why.</p>
- <div className="actions"><a className="solid" href="/rankings">Compare every score <span>→</span></a><a className="line" href="/rankings#scorecard">Cast your vote</a></div>
+ <div className="actions"><a className="solid" href="/rankings">See the full rankings <span>→</span></a><a className="line" href="/rankings#scorecard">Cast your vote</a></div>
  </div>
  <div>
- <ol>{leaders.map(({topic,score,rank,tied})=><li key={topic.slug} className={topic.slug==='us-capitalism'?'us':''}><a href={'/models/'+topic.slug}><span className="place">{tied?'T':''}{rank}</span><span className="model">{topic.name}</span><b>{score.toFixed(1)}</b><span className="bar"><span style={{width:score+'%'}}/></span></a></li>)}</ol>
- <p className="note">Illustrative AI judgments, not votes or forecasts. Some models are fictional. T marks a tie.</p>
+ <ol>{leaders.map(({topic,score,rank,tied})=><li key={topic.slug} className={topic.slug==='us-capitalism'?'us':''}><a href={'/models/'+topic.slug}><span className="place">{tied?'=':''}{rank}</span><span className="model">{topic.name}</span><b>{score.toFixed(1)}</b><span className="bar"><span style={{width:score+'%'}}/></span></a></li>)}</ol>
+ <p className="note">Illustrative AI judgments, not votes or forecasts. Some models are fictional. An equals sign marks a tie.</p>
  </div>
  </section>
  <section id="mission" className="dark">
- <small><i/> Our mission</small>
  <h2>{mission.split(' ').map((word,i)=><span key={i} style={{animationRangeStart:'entry '+(5+i*1.3)+'%',animationRangeEnd:'entry '+(22+i*1.3)+'%'}}>{word} </span>)}</h2>
  <p>America After AI explores how people could make a living when machines do most of the work. We compare alternatives, expose their costs and invite the people affected to challenge our conclusions.</p>
  </section>
  <section id="thesis" className="paper">
- <small><i/> 01 &nbsp; / &nbsp; The founding thesis</small>
  <h2>When wages disappear,<br/><em>who can afford abundance?</em></h2>
  <div className="split"><article>
  <p>Imagine a bakery that can make twice as much bread with half the staff. The owner can cut prices. The baker who lost a paycheck still has to pay rent. Now imagine the same change spreading through transportation, medicine, accounting and software.</p>
@@ -119,21 +117,21 @@ export default function Home(){
  </article><Lab/></div>
  </section>
  <section id="models" className="paper">
- <small><i/> 02 &nbsp; / &nbsp; Model library</small><h2>{topics.length} ways to rethink the economy.</h2>
- <p>Explore public policies, research and imagined economies. Fiction lets us question assumptions. It cannot tell us whether a system works in practice. Each review separates the source from our assessment and proposed experiment.</p><a className="line" href="/rankings">Compare models and vote →</a><p className="jumps"><a href="#common-freedom">The Common Freedom Republic ↓</a> &nbsp; <a href="#half-tax">Half Tax 2.0 ↓</a> &nbsp; <a href="#star-trek">Explore fiction ↓</a> &nbsp; <a href="#job-guarantee">New policies and research ↓</a></p>
+ <h2>{topics.length} ways to rethink the economy.</h2>
+ <p>Explore public policies, research and imagined economies. Fiction lets us question assumptions. It cannot tell us whether a system works in practice. Each review separates the source from our assessment and proposed experiment.</p><p className="jumps"><a href="#common-freedom">The Common Freedom Republic ↓</a><a href="#half-tax">Half Tax 2.0 ↓</a><a href="#star-trek">Explore fiction ↓</a><a href="#job-guarantee">New policies and research ↓</a></p>
  {/* Hold AI capability constant so readers can compare different goals. */}
  <h3 id="singularity">Three Americas after the singularity</h3>
  <p>Imagine AI can improve itself faster than people can follow and can run much of the economy on its own. What happens to one family in Atlanta depends on what that intelligence wants. These fictional scenarios compare human outcomes. Their scores do not predict which future is most likely.</p>
- <p className="jumps" style={{display:'flex',flexWrap:'wrap',gap:'0.6rem 1.2rem'}}>{singularities.map(s=><a key={s.slug} href={'#'+s.slug}>{s.name} ↓</a>)}</p>
+ <p className="jumps">{singularities.map(s=><a key={s.slug} href={'#'+s.slug}>{s.name} ↓</a>)}</p>
  {/* Give each proposal a direct link and preserve independent voting. */}
  <h3 id="thriving">Six ways to share the gains from AI</h3>
  <p>What could a household gain from automation? Tools to start a business, a cheaper home, a share of the profits, more time together or a vote on how to spend the surplus. Each proposal includes a pilot to test who benefits.</p>
- <p className="jumps" style={{display:'flex',flexWrap:'wrap',gap:'0.6rem 1.2rem'}}>{thriving.map(s=><a key={s.slug} href={'#'+s.slug}>{s.name} ↓</a>)}</p>
+ <p className="jumps">{thriving.map(s=><a key={s.slug} href={'#'+s.slug}>{s.name} ↓</a>)}</p>
  {/* Keep every case accessible directly from the library index. */}
  <h3 id="systems">Economic systems and case studies</h3>
  <p>Use these comparisons to test a proposal against an existing economy or a political theory. Each case highlights one institutional choice.</p>
- <p className="jumps" style={{display:'flex',flexWrap:'wrap',gap:'0.6rem 1.2rem'}}>{comparisons.map(c=><a key={c.slug} href={'#'+c.slug}>{c.name} ↓</a>)}</p>
- {topics.map(({name,question,parts,author,refs,slug},i)=><details key={name} id={slug}><summary><small>{String(i+1).padStart(2,'0')}</small><span>{name}{author&&<small className="by">{author}</small>}</span></summary><div className="inside"><h3>{question}</h3>{parts.map((part,j)=><p key={j}><b>{partLabels(topics[i])[j]}</b>{part}</p>)}</div>
+ <p className="jumps">{comparisons.map(c=><a key={c.slug} href={'#'+c.slug}>{c.name} ↓</a>)}</p>
+ {topics.map(({name,question,parts,author,refs,slug},i)=><details key={name} id={slug}><summary><span>{name}{author&&<small className="by">{author}</small>}</span></summary><div className="inside"><h3>{question}</h3>{parts.map((part,j)=><p key={j}><b>{partLabels(topics[i])[j]}</b>{part}</p>)}</div>
  {slug==='common-freedom'&&<article style={{maxWidth:'68ch',margin:'2rem auto 4rem',lineHeight:1.55}}>
   <small>America After AI research proposal / Full plan</small>
   {brief.map(([title,...paragraphs])=><div key={title}><h3>{title}</h3>{paragraphs.map(p=><p key={p}>{p}</p>)}</div>)}
@@ -142,7 +140,7 @@ export default function Home(){
  <div className="refs"><small>References</small>{refs.map(([title,url,note])=><p key={url}><a href={url} target="_blank" rel="noopener noreferrer">{title} ↗</a>{note}</p>)}<a className="line" href={"/models/"+slug}>Scores and reasoning →</a> &nbsp; <a className="line" href={"/forum/"+slug}>Discuss this model →</a></div></details>)}
  </section>
  <section id="research" className="paper">
- <small><i/> 03 &nbsp; / &nbsp; Research notes</small><h2>How we test a proposal.</h2>
+ <h2>How we test a proposal.</h2>
  <div className="split"><article>
  <h3>Start with a real alternative</h3>
  <p>Compare each proposal with current policy and the best feasible reform at the same public cost. Record who finances the transition, who holds decision rights and how a household can appeal. Include people outside formal employment in the sample.</p>
@@ -159,11 +157,11 @@ export default function Home(){
  <a href="https://www.nber.org/papers/w24312">The Alaska Permanent Fund ↗</a><p>Jones and Marinescu found no overall employment decline from Alaska’s dividend, alongside a rise in part-time work.</p>
  <a href="https://www.nber.org/papers/w32719">Guaranteed income in two states ↗</a><p>A randomized US study found a reduction in paid work. Payment size, duration and recipients differ from Alaska. Neither study simulates a fully automated economy.</p>
  <a href="https://www.nobelprize.org/prizes/economic-sciences/2009/ostrom/lecture/">Beyond Markets and States ↗</a><p>Elinor Ostrom’s work on shared resources asks how communities design and enforce their own rules. Consider which rights a digital commons would need.</p></aside></div></section>
- <section className="dark" id="forum"><small><i/> 04 &nbsp; / &nbsp; Open forum</small><h2>Who gets a say?</h2>
+ <section className="dark" id="forum"><h2>Who gets a say?</h2>
  <p>A worker, a tenant and a shareholder may judge the same policy very differently. An open record lets each point out costs the others miss. Bring a model, a counterexample or a problem from your community.</p>
  <p>Join a public conversation about a model, or send a private proposal to the research team. You can participate without an account.</p>
  <div className="actions"><Proposal/><a className="line" href="/forum">Read discussions →</a><a className="line" href={discord}>Join Discord ↗</a></div>
  <p>Our animated stories are out now. <a className="booklink" href={youtube} target="_blank" rel="noopener noreferrer">Watch them on YouTube ↗</a> Visual explainers on Instagram and a podcast with economists, workers and community organizers are planned.</p>
- </section><footer><Brand/><a href={youtube} target="_blank" rel="noopener noreferrer">YouTube ↗</a><a href="#top">Back to top ↑</a></footer>
- </main>
+ </section></main><footer><Brand/><a href={youtube} target="_blank" rel="noopener noreferrer">YouTube ↗</a><a href="#top">Back to top ↑</a></footer>
+ </>
 }

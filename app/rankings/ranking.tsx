@@ -7,7 +7,7 @@ import {reasons,examples,metrics,pairKey,points,mean} from './score'
 
 // Share the reference styling across the comparison and ranking tables.
 const benchmark={
- backgroundColor:'#ffdfbd',boxShadow:'inset 4px 0 #bd3917, inset 0 1px #bd3917, inset 0 -1px #bd3917',fontWeight:700
+ backgroundColor:'#191915',color:'#faf7ef',fontWeight:700
 }
 const views=['Favorites','Head-to-head','Ratings','Illustrative scores']
 const descriptions=[
@@ -26,12 +26,23 @@ export default function Ranking(){
  const [data,setData]=useState<State|null>(null),[view,setView]=useState(3),[metric,setMetric]=useState(-1)
  const [a,setA]=useState(topics[6].slug),[b,setB]=useState(topics[0].slug),[values,setValues]=useState(()=>empty())
  const [note,setNote]=useState(''),[busy,setBusy]=useState(false),[create,setCreate]=useState(false),[error,setError]=useState('')
- const dialog=useRef<HTMLDialogElement>(null),panel=useRef<HTMLElement>(null)
+ const dialog=useRef<HTMLDialogElement>(null),panel=useRef<HTMLElement>(null),jump=useRef(false)
  async function refresh(){
   try{const d=await board();setData(d);return d}
   catch{setNote('Rankings could not be refreshed. Please retry.');return null}
  }
  useEffect(()=>{void refresh()},[])
+ // Links that promise a vote open the quickest ballot, one favorite.
+ useEffect(()=>{
+  if(location.hash!=='#scorecard')return
+  jump.current=true;setView(0)
+ },[])
+ // Wait for the votes to load, because the leaderboard above changes height.
+ useEffect(()=>{
+  if(!jump.current||view!==0||(!data&&!note))return
+  jump.current=false
+  requestAnimationFrame(()=>panel.current?.scrollIntoView({behavior:'instant'}))
+ },[data,note,view])
  function select(slug:string){
   if(slug===b)setB(a)
   setA(slug);setValues(empty(data?.mine.ratings[slug]));setNote('')
@@ -158,9 +169,9 @@ function Comparison({pinned,setPinned,data,community,inspect,explain}:{pinned:st
  // Compare the displayed values within this view. Never treat an absent vote as zero.
  const reference=entries.find(entry=>entry.slug===pinned)?.cells
  const pinnedName=find(pinned).name
- const higher={backgroundColor:'#cdeed9',color:'#06532f'}
- const lower={backgroundColor:'#fbd5d2',color:'#86221e'}
- const equal={backgroundColor:'#efeee8',color:'#393934'}
+ const higher={backgroundColor:'#dedaca',color:'#191915'}
+ const lower={backgroundColor:'#fbdfd4',color:'#8c2a10'}
+ const equal={backgroundColor:'#faf9f3',color:'#57554c'}
  return <section id="compare">
   <div className="row"><h2>Compare {entries.length} models after AI displacement</h2>
   <a className="line" href="#scorecard">{community?"Rate a model ↑":"View a scorecard ↑"}</a></div>
@@ -226,7 +237,7 @@ function ScoreDetail({slug,index,view,data,show,dismiss}:{slug:string,index:numb
   {view===0?<p>{row?.votes} of {data?.favorites} voters chose this model as their favorite after AI displacement. Each account gets one choice.</p>:view===1?<p>{row?.wins} wins and {row?.ties} ties across {row?.games} comparisons. Each win earns one point and each tie earns half. The percentage is points divided by comparisons.</p>:overall?<>
    {illustrative&&<p>{summary}</p>}
    <p>Each rated metric carries equal weight. The overall score is the sum of {available.length} metric scores divided by {available.length}, rounded to one decimal place.</p>
-   {metrics.map(([label],i)=>values[i]!==null&&<button className="breakdown" key={label} onClick={()=>show(slug,i)}>{label}<b>{values[i]?.toFixed(1)} ↗</b></button>)}
+   {metrics.map(([label],i)=>values[i]!==null&&<button className="breakdown" key={label} onClick={()=>show(slug,i)}>{label}<b>{values[i]?.toFixed(1)} →</b></button>)}
   </>:<>
    <p><strong>{metrics[index][1]}</strong></p>
    {illustrative?<><p>{reasons[slug][title]}</p><p>We assigned {sample[index]} out of 5. The scale starts at 0 points for a rating of 1 and adds 25 points per step.</p></>:<p>{count} {count===1?'person rated':'people rated'} this metric. The average rating was {((score??0)/25+1).toFixed(2)} out of 5. We subtract 1 and multiply by 25 before rounding. Voters did not submit written reasons.</p>}

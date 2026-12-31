@@ -20,8 +20,8 @@ export default async function Model({params}:Props){
  const us=standing('us-capitalism').score,at=standings.findIndex(s=>s.topic.slug===slug)
  // Link to the closest scores so each review leads to a useful comparison.
  const near=standings.map((s,i)=>({...s,gap:Math.abs(i-at)})).filter(s=>s.gap).sort((a,b)=>a.gap-b.gap).slice(0,4).sort((a,b)=>a.rank-b.rank)
- return <><header><a className="brand" href="/"><img src="/icon.svg" alt="" width="32" height="32"/>America After AI</a><a className="channel" href={youtube} target="_blank" rel="noopener noreferrer">YouTube ↗</a><a className="outline" href="/rankings">See the rankings →</a></header>
- <main className="board model">
+ return <><header><a className="brand" href="/"><img src="/icon.svg" alt="" width="32" height="32"/>America After AI</a><nav className="channel" aria-label="Main"><a href={youtube} target="_blank" rel="noopener noreferrer">YouTube ↗</a></nav><a className="outline" href="/rankings">See the rankings →</a></header>
+ <main id="main" className="board model">
   <nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/rankings">Rankings</a> / <span aria-current="page">{name}</span></nav>
   <small><i/> {category(topic)}</small>
   <h1>{name}</h1>

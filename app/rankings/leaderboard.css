@@ -1,6 +1,6 @@
 /* Leaderboard: scores lead, explanations stay one tap away. */
 .board.ranking{margin-top:clamp(28px,3.4vw,56px)}
-.ranking .intro h1{font-size:clamp(40px,5vw,78px);margin:16px 0 14px;letter-spacing:-.05em}
+.ranking .intro h1{font-size:clamp(40px,5vw,78px);margin:16px 0 14px;letter-spacing:-.04em}
 .ranking .intro p{max-width:70ch;margin:0 0 10px}
 .ranking .intro details,.ranking .intro details:last-of-type{border:0;margin:0}
 .ranking .intro summary{font:600 16px Arial;letter-spacing:normal;padding:8px 0;display:inline-flex;gap:10px;text-decoration:underline;text-underline-offset:4px}
@@ -77,7 +77,9 @@
  .lb :is(.sources,.chips){scrollbar-width:none}
  .ranking .lb .sources button{margin-bottom:0}
  .lb .sources button{white-space:nowrap}
- .lb .chips{flex-wrap:nowrap;overflow-x:auto;margin-right:-3vw;padding-bottom:4px}
+ .lb .chips{flex-wrap:nowrap;overflow-x:auto;margin-right:-6vw;padding-bottom:4px}
+ .ranking .lb :is(.chips,.filters) button{padding:14px 16px}
+ .ranking .lb .who button,.ranking .lb thead button{min-height:44px}
  .lb .chips button{white-space:nowrap;flex:none}
  .lb .picks{grid-template-columns:1fr;gap:18px;margin:22px 0 28px}
  .lb .picks>div{padding:0;border:0}

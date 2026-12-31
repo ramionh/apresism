@@ -70,6 +70,7 @@ export default function Leaderboard({rows,view,setView,metric,setMetric,loading,
    </div></>}
    <div className="filters"><div role="group" aria-label="Type of model">{kinds.map((k,i)=><button key={k} aria-pressed={kind===i} onClick={()=>setKind(i)}>{i>0&&<Mark kind={i}/>}{k}</button>)}</div>
     <input type="search" aria-label="Find a model" placeholder="Find a model" value={query} onChange={e=>setQuery(e.target.value)}/></div>
+   <p className="sr" role="status">{(term||kind>0)&&sorted.length?sorted.length+(sorted.length===1?' model matches.':' models match.'):''}</p>
    <table className={extras.length?'wide':undefined}><thead><tr><th scope="col">Rank</th><th scope="col">Model</th>{heading(-2,scored?label(metric):view?'Win rate':'Vote share')}{extras.map(i=>heading(i,label(i)))}{!extras.length&&<th scope="col" className="num">{view?'Matches':'Votes'}</th>}</tr></thead>
     <tbody>{shown.map(r=>{const n=r.active?rank(r):0;return <tr key={r.slug} className={r.slug===home?'us':undefined}>
      <td><span className={'rank'+(n&&n<4?' r'+n:'')}>{n||'—'}</span></td>

@@ -5,8 +5,7 @@ export function Lab(){
  const [cost,setCost]=useState(5),[markup,setMarkup]=useState(3)
  const money=(v:number)=>v.toLocaleString('en-US',{style:'currency',currency:'USD'})
  const profit=10000*markup-20000
- return <aside><small>Interactive experiment / 01</small>
- <h3>What happens to profit?</h3>
+ return <aside><h3>What happens to profit?</h3>
  <p>A translation service spends $20,000 building its system. It sells 10,000 translations. Adjust the cost of serving one more customer, then change how much the firm can charge above that cost.</p>
  <label>Marginal cost <b>{money(cost)}</b><input type="range" min="0" max="10" step=".1" value={cost} onChange={e=>setCost(+e.target.value)}/></label>
  <label>Markup per translation <b>{money(markup)}</b><input type="range" min="0" max="10" step=".1" value={markup} onChange={e=>setMarkup(+e.target.value)}/></label>
