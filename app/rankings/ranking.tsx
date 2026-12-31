@@ -2,7 +2,7 @@
 import {useEffect,useState,useRef} from 'react'
 import {board,login,vote} from './actions'
 import {topics} from '../library'
-import Leaderboard from './leaderboard'
+import Leaderboard,{Episode} from './leaderboard'
 import {reasons,examples,metrics,pairKey,points,mean} from './score'
 
 // Share the reference styling across the comparison and ranking tables.
@@ -192,7 +192,7 @@ function Comparison({pinned,setPinned,data,community,inspect,explain}:{pinned:st
    <table aria-label={community?'Community ratings':'Illustrative AI scores'}><thead ref={header}><tr>{headings.map((h,i)=><th key={h} scope="col" aria-sort={column===i?(ascending?'ascending':'descending'):undefined}>
     <button title={metrics[i-2]?.[1]} onClick={()=>{setAscending(column===i?!ascending:i===0);setColumn(i)}}>{h} <span aria-hidden="true">{column===i?(ascending?'↑':'↓'):'↕'}</span></button>
    </th>)}</tr></thead>
-   <tbody>{entries.map(({slug,name,cells})=><tr key={slug} style={slug===pinned?{...benchmark,position:'sticky',top:offset,zIndex:2}:undefined}><th scope="row" style={slug===pinned?benchmark:undefined}><button onClick={()=>inspect(slug,community)}>{name}</button></th>{cells.map((v,i)=>{
+   <tbody>{entries.map(({slug,name,cells})=><tr key={slug} style={slug===pinned?{...benchmark,position:'sticky',top:offset,zIndex:2}:undefined}><th scope="row" style={slug===pinned?benchmark:undefined}><span style={{display:'flex',alignItems:'center',flexWrap:'wrap'}}><button onClick={()=>inspect(slug,community)}>{name}</button><Episode slug={slug} name={name}/></span></th>{cells.map((v,i)=>{
     const base=reference?.[i]
     const comparable=slug!==pinned&&base!=null&&v!=null
     const tone=!comparable?undefined:v>base?higher:v<base?lower:equal
