@@ -1,3 +1,4 @@
+import {Episode} from './rankings/leaderboard'
 import {Reveal} from './reveal'
 import {Lab} from './lab'
 import {topics,discord,youtube,comparisons,singularities,thriving} from './library'
@@ -89,7 +90,8 @@ export default function Home(){
  <div className="actions"><a className="solid" href="/rankings">See the full rankings <span>→</span></a><a className="line" href="/rankings#scorecard">Cast your vote</a></div>
  </div>
  <div>
- <ol>{leaders.map(({topic,score,rank,tied})=><li key={topic.slug} className={topic.slug==='us-capitalism'?'us':''}><a href={'/models/'+topic.slug}><span className="place">{tied?'=':''}{rank}</span><span className="model">{topic.name}</span><b>{score.toFixed(1)}</b><span className="bar"><span style={{width:score+'%'}}/></span></a></li>)}</ol>
+ {/* Keep playback independent of the model page link. */}
+ <ol>{leaders.map(({topic,score,rank,tied})=><li key={topic.slug} className={topic.slug==='us-capitalism'?'us':''} style={{display:'flex',alignItems:'center',gap:8}}><a style={{flex:1,minWidth:0}} href={'/models/'+topic.slug}><span className="place">{tied?'=':''}{rank}</span><span className="model">{topic.name}</span><b>{score.toFixed(1)}</b><span className="bar"><span style={{width:score+'%'}}/></span></a><Episode slug={topic.slug} name={topic.name}/></li>)}</ol>
  <p className="note">Illustrative AI judgments, not votes or forecasts. Some models are fictional. An equals sign marks a tie.</p>
  </div>
  </section>
@@ -131,7 +133,7 @@ export default function Home(){
  <h3 id="systems">Economic systems and case studies</h3>
  <p>Use these comparisons to test a proposal against an existing economy or a political theory. Each case highlights one institutional choice.</p>
  <p className="jumps">{comparisons.map(c=><a key={c.slug} href={'#'+c.slug}>{c.name} ↓</a>)}</p>
- {topics.map(({name,question,parts,author,refs,slug},i)=><details key={name} id={slug}><summary><span>{name}{author&&<small className="by">{author}</small>}</span></summary><div className="inside"><h3>{question}</h3>{parts.map((part,j)=><p key={j}><b>{partLabels(topics[i])[j]}</b>{part}</p>)}</div>
+ {topics.map(({name,question,parts,author,refs,slug},i)=><details key={name} id={slug}><summary><span>{name}<Episode slug={slug} name={name}/>{author&&<small className="by">{author}</small>}</span></summary><div className="inside"><h3>{question}</h3>{parts.map((part,j)=><p key={j}><b>{partLabels(topics[i])[j]}</b>{part}</p>)}</div>
  {slug==='common-freedom'&&<article style={{maxWidth:'68ch',margin:'2rem auto 4rem',lineHeight:1.55}}>
   <small>America After AI research proposal / Full plan</small>
   {brief.map(([title,...paragraphs])=><div key={title}><h3>{title}</h3>{paragraphs.map(p=><p key={p}>{p}</p>)}</div>)}
