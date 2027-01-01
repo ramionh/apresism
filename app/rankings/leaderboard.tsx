@@ -3,8 +3,10 @@ import {useState} from 'react'
 import {createPortal} from 'react-dom'
 import {metrics} from './score'
 
-// The same public episodes appear in both tables, independent of sort order.
+// Share one episode map across the homepage, rankings and model pages.
 const episodes:Record<string,string>={
+ 'basic-income':'B1A8RGd6Llw',
+ 'basic-services':'MNMnDM0v4d0',
  'us-capitalism':'yde6lEeKkLc',
  'nordic-welfare':'OwNK6Mbjsqg',
  'democratic-socialism':'ubu0Rk9cvhc',
