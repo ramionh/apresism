@@ -1,3 +1,4 @@
+import {Episode} from '../../rankings/leaderboard'
 import {notFound} from 'next/navigation'
 import {category,topics,youtube} from '../../library'
 import {examples,metrics,points,reasons} from '../../rankings/score'
@@ -24,7 +25,8 @@ export default async function Model({params}:Props){
  <main id="main" className="board model">
   <nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/rankings">Rankings</a> / <span aria-current="page">{name}</span></nav>
   <small><i/> {category(topic)}</small>
-  <h1>{name}</h1>
+  {/* Offer the same on-page player as the rankings for published episodes. */}
+  <h1>{name}<Episode slug={slug} name={name}/></h1>
   {topic.author&&<p className="by">{topic.author}</p>}
   <p className="answer"><b>{name} scores {score.toFixed(1)} out of 100</b> in our AI-judged rankings of economies after widespread job loss. That is {tied?'tied for ':''}number {rank} of {topics.length}{slug==='us-capitalism'?'.':`. US capitalism scores ${us.toFixed(1)}.`}</p>
   <p>{verdict}</p>
